@@ -20,10 +20,27 @@ const revealTargets = [
   ".launch-card",
   ".final-cta",
   ".footer-inner",
+  ".story-hero-copy",
+  ".story-visual",
+  ".story-section-head",
+  ".audience-board",
+  ".targeting-board",
+  ".mechanic-card",
+  ".game-journey-board",
+  ".story-flow article",
+  ".story-case-placeholder",
+  ".story-final",
 ];
 
 const targets = document.querySelectorAll(revealTargets.join(","));
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+if (prefersReducedMotion) {
+  document.querySelectorAll("video[autoplay]").forEach((video) => {
+    video.pause();
+    video.removeAttribute("autoplay");
+  });
+}
 
 targets.forEach((target) => target.classList.add("reveal"));
 
@@ -62,12 +79,7 @@ if (prefersReducedMotion || !("IntersectionObserver" in window)) {
     observer.observe(target);
   });
 
-  window.addEventListener("scroll", revealVisibleTargets, { passive: true });
-  window.addEventListener("resize", revealVisibleTargets);
   requestAnimationFrame(revealVisibleTargets);
-
-  const revealPulse = window.setInterval(revealVisibleTargets, 180);
-  window.setTimeout(() => window.clearInterval(revealPulse), 12000);
 }
 
 const modal = document.querySelector(".cost-modal");
@@ -95,6 +107,21 @@ if (modal) {
 
   let activeStep = 0;
   let lastActiveElement = null;
+  const backgroundElements = [...document.body.children].filter((element) => element !== modal && element.tagName !== "SCRIPT");
+  const focusableSelector = [
+    "a[href]",
+    "button:not([disabled])",
+    "input:not([disabled])",
+    "select:not([disabled])",
+    "textarea:not([disabled])",
+    "[tabindex]:not([tabindex='-1'])",
+  ].join(",");
+
+  const setBackgroundInert = (inert) => {
+    backgroundElements.forEach((element) => {
+      element.inert = inert;
+    });
+  };
 
   const selectedValue = (name) => form.querySelector(`input[name="${name}"]:checked`)?.value || "";
   const selectedInput = (name) => form.querySelector(`input[name="${name}"]:checked`);
@@ -119,7 +146,7 @@ if (modal) {
     const productPriceSentence = productPrice.replace(/\.$/, "");
     const intro = `Вводные: ${niche.toLowerCase()}, ${lowerFirst(region)}, нужно ${leads}, стоимость продукта ${productPriceSentence}.`;
 
-    resultCost.textContent = "Запуск под ключ: 4-5 недель";
+    resultCost.textContent = "Запуск под ключ: 4–5 недель";
     resultSummary.textContent = intro;
 
     const message = [
@@ -190,6 +217,7 @@ if (modal) {
     modal.classList.add("is-open");
     modal.setAttribute("aria-hidden", "false");
     document.body.classList.add("modal-open");
+    setBackgroundInert(true);
     updateStep();
     modal.querySelector(".cost-modal__close").focus();
   };
@@ -198,7 +226,11 @@ if (modal) {
     modal.classList.remove("is-open");
     modal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("modal-open");
+    setBackgroundInert(false);
     setError();
+    if (window.location.hash === "#test-cost") {
+      window.history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
+    }
     lastActiveElement?.focus?.();
   };
 
@@ -231,8 +263,26 @@ if (modal) {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape" && modal.classList.contains("is-open")) {
+    if (!modal.classList.contains("is-open")) return;
+
+    if (event.key === "Escape") {
       closeModal();
+      return;
+    }
+
+    if (event.key === "Tab") {
+      const focusable = [...modal.querySelectorAll(focusableSelector)].filter((element) => element.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
     }
   });
 
@@ -252,7 +302,9 @@ const loadLazyVideo = (video) => {
 };
 
 if (lazyVideos.length) {
-  if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+  if (prefersReducedMotion) {
+    lazyVideos.forEach((video) => video.removeAttribute("autoplay"));
+  } else if (!("IntersectionObserver" in window)) {
     lazyVideos.forEach(loadLazyVideo);
   } else {
     const videoObserver = new IntersectionObserver(
@@ -271,4 +323,22 @@ if (lazyVideos.length) {
 
     lazyVideos.forEach((video) => videoObserver.observe(video));
   }
+}
+
+const heroPhrases = [...document.querySelectorAll(".hub-title-phrase")];
+
+if (heroPhrases.length > 1 && !prefersReducedMotion) {
+  let activeHeroPhrase = 0;
+
+  window.setInterval(() => {
+    const currentPhrase = heroPhrases[activeHeroPhrase];
+    const nextHeroPhrase = (activeHeroPhrase + 1) % heroPhrases.length;
+
+    currentPhrase.classList.remove("is-active");
+    currentPhrase.classList.add("is-leaving");
+    heroPhrases[nextHeroPhrase].classList.add("is-active");
+
+    window.setTimeout(() => currentPhrase.classList.remove("is-leaving"), 700);
+    activeHeroPhrase = nextHeroPhrase;
+  }, 2800);
 }
