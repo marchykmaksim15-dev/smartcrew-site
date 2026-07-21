@@ -16,7 +16,7 @@
             <div class="mega-product-list">
               <a class="mega-product is-direct" href="/inbox-ads">
                 <span>Inbox Ads</span>
-                <small>Реклама в личные сообщения Telegram- и VK-ботов по географии, возрасту и интересам.</small>
+                <small>Реклама в личные сообщения Telegram и VK-ботов по географии, возрасту и интересам.</small>
               </a>
               <a class="mega-product is-outreach" href="/b2c-outreach">
                 <span>B2C Outreach VK</span>

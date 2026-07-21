@@ -204,7 +204,7 @@ a {
   align-content: start;
   column-gap: 48px;
   row-gap: 0;
-  padding: 56px 0 34px;
+  padding: 66px 0 34px;
 }
 
 .hero-copy {
@@ -2783,7 +2783,7 @@ body.modal-open {
     grid-template-columns: 1fr;
     grid-template-rows: auto;
     gap: 34px;
-    padding: 54px 0 56px;
+    padding: 64px 0 56px;
   }
 
   .hero-copy {
@@ -3074,7 +3074,7 @@ body.modal-open {
 
   .hero {
     min-height: auto;
-    padding: 34px 0 40px;
+    padding: 44px 0 40px;
   }
 
   h1 {
@@ -5503,13 +5503,9 @@ html {
   min-height: calc(100svh - 72px);
   display: grid;
   grid-template-columns: minmax(0, 1.06fr) minmax(420px, 0.94fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(44px, 6vw, 96px);
-  padding-top: 76px;
-}
-
-.inbox-page .story-hero {
-  padding-top: 38px;
+  padding-top: 52px;
 }
 
 .story-hero-copy {
@@ -7110,7 +7106,7 @@ html {
   .story-hero {
     min-height: auto;
     grid-template-columns: 1fr;
-    padding-top: 72px;
+    padding-top: 58px;
   }
 
   .story-visual {
@@ -7147,7 +7143,7 @@ html {
 
   .story-hero {
     gap: 36px;
-    padding-top: 52px;
+    padding-top: 44px;
   }
 
   .story-hero h1 {
