@@ -3,6 +3,21 @@
   const $=id=>document.getElementById(id);
   const metrics={events:[],goal:null,quizDone:false,chessDone:false,gifts:0};
   const started=performance.now();
+  // Count each challenge once per visit, independent of click frequency or resets.
+  const challengeIds=new Set(['logo','chess','quiz','gift','basket','time','video']);
+  const foundChallenges=new Set();
+  const progress=$('interactive-progress');
+  function complete(id){
+    if(!challengeIds.has(id)||foundChallenges.has(id))return;
+    foundChallenges.add(id);
+    const n=foundChallenges.size,total=challengeIds.size;
+    $('interactive-progress-count').textContent=n+' / '+total;
+    if(progress){
+      [...progress.querySelectorAll('.interactive-progress-track i')].forEach((tick,i)=>tick.classList.toggle('is-found',i<n));
+      progress.classList.toggle('is-complete',n===total);
+      progress.classList.remove('is-celebrating');void progress.offsetWidth;progress.classList.add('is-celebrating');
+    }
+  }
   let activeStart=document.hidden?null:started,activeMs=0;
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden&&activeStart!==null){activeMs+=performance.now()-activeStart;activeStart=null;}
@@ -15,7 +30,7 @@
   $('ana-source').textContent=utm||ref||'Не определён';
   const ua=navigator.userAgent;
   $('ana-device').textContent=/iPad|Tablet|Android(?!.*Mobile)/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)?'Планшет':/Mobi|iPhone|Android/i.test(ua)?'Смартфон':'Компьютер';
-  function tick(){$('ana-time').textContent=fmt(activeMs+(activeStart===null?0:performance.now()-activeStart));}
+  function tick(){const elapsed=activeMs+(activeStart===null?0:performance.now()-activeStart);$('ana-time').textContent=fmt(elapsed);if(elapsed>60000&&!foundChallenges.has('time')){complete('time');event('Время на странице','Более минуты активного просмотра','view');}}
   tick();setInterval(tick,1000);
   const goals={volume:['Больше лидов','Разобрать точки роста конверсии'],quality:['Выше качество лидов','Разобрать критерии квалификации'],explore:['Новый канал','Обсудить источники и гипотезы трафика']};
   function event(title,detail,type='default'){
@@ -36,23 +51,16 @@
       body.append(b,span);li.append(t,dot,body);list.append(li);
     }
     if(follow)list.scrollTop=list.scrollHeight;
-    const completed=Number(metrics.quizDone)+Number(metrics.chessDone)+Number(metrics.gifts>=2);
-    $('ana-goal').textContent=metrics.goal?goals[metrics.goal][0]:'Пока не указана';
-    $('ana-signal').textContent=completed?'Завершено механик: '+completed+' из 3':metrics.events.some(e=>['quiz','chess','gift'].includes(e.type))?'Пробует интерактивы':'Знакомство с проектом';
-    $('ana-recommend').textContent=metrics.goal?goals[metrics.goal][1]:'Уточнить маркетинговую задачу';
-    $('ana-link').textContent=metrics.goal?'Собрать бриф →':'Выбрать задачу →';
-    $('ana-link').href=metrics.goal?'#estimate':'#approach';
+
   }
   window.AFAnalytics={
     record:event,
-    goal(id){if(!goals[id])return;metrics.goal=id;event('Выбрал задачу',goals[id][0],'goal');},
-    chess(e){if(e.type==='chess_unselected')event('Шахматы','Нажал клетку '+e.square+' до выбора ферзя','chess');if(e.type==='chess_select')event('Шахматы','Выбрал ферзя · '+e.square,'chess');if(e.type==='chess_hint')event('Шахматы','Воспользовался подсказкой','chess');if(e.type==='chess_attempt'&&!e.correct)event('Шахматы','Ход '+e.from+' → '+e.to+' · попытка '+e.attempt,'chess');if(e.type==='chess_complete'){metrics.chessDone=true;event('Решил шахматную задачу','Попыток: '+e.attempts+' · подсказок: '+e.hints,'chess');}},
-    quiz(index,answer){if(index===2)metrics.quizDone=true;event('Опрос · вопрос '+(index+1),answer,'quiz');},
-    gift(prize,opened){metrics.gifts=Math.max(metrics.gifts,opened);event('Открыл подарок',prize,'gift');}
+    complete,
+    goal(id){if(!goals[id])return;metrics.goal=id;complete('goal');event('Выбрал задачу',goals[id][0],'goal');},
+    chess(e){if(['chess_select','chess_hint','chess_attempt','chess_complete'].includes(e.type))complete('chess');if(e.type==='chess_unselected')event('Шахматы','Нажал клетку '+e.square+' до выбора ферзя','chess');if(e.type==='chess_select')event('Шахматы','Выбрал ферзя · '+e.square,'chess');if(e.type==='chess_hint')event('Шахматы','Воспользовался подсказкой','chess');if(e.type==='chess_attempt'&&!e.correct)event('Шахматы','Ход '+e.from+' → '+e.to+' · попытка '+e.attempt,'chess');if(e.type==='chess_complete'){metrics.chessDone=true;event('Решил шахматную задачу','Попыток: '+e.attempts+' · подсказок: '+e.hints,'chess');}},
+    quiz(index,answer){complete('quiz');if(index===2)metrics.quizDone=true;event('Опрос · вопрос '+(index+1),answer,'quiz');},
+    gift(prize,opened){metrics.gifts=Math.max(metrics.gifts,opened);if(opened>=2)complete('gift');event('Открыл подарок',prize,'gift');}
   };
-  const tabs=[$('ana-tab-live'),$('ana-tab-model')],panels=[$('ana-live'),$('ana-model')];
-  function select(index,focus=false){tabs.forEach((tab,i)=>{tab.setAttribute('aria-selected',String(index===i));tab.tabIndex=index===i?0:-1;panels[i].hidden=index!==i;});if(index===0){const history=document.getElementById('ana-events');history.scrollTop=history.scrollHeight;}if(focus)tabs[index].focus();}
-  tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>select(i));tab.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();const next=e.key==='Home'?0:e.key==='End'?1:1-i;event('Переключил режим аналитики',tabs[next].textContent,'click');select(next,true);}});});
   // Log navigational clicks and otherwise unhandled controls. Specific mechanics
   // report semantic actions themselves, so the timeline does not double-count.
   document.addEventListener('click',e=>{

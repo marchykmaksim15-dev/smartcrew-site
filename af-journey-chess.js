@@ -9,7 +9,7 @@
     quality:{title:'Найдите точную цель',from:'h5',to:'f7',king:'e8',target:'коня',notation:'Фh5×f7+',pieces:{g1:'wK',h5:'wQ',c4:'wB',e8:'bK',f7:'bN',c8:'bB',d7:'bP',g7:'bP'},hint:'Посмотрите на диагональ от h5 через g6. Белый слон защищает целевую клетку.',explanation:'Здесь важна не длина хода, а его точность. В воронке точно так же выбираем действие по сигналам конкретного человека.'},
     explore:{title:'Найдите другой маршрут',from:'a4',to:'d7',king:'e8',target:'слона',notation:'Фa4×d7+',pieces:{g1:'wK',a4:'wQ',d1:'wR',e8:'bK',d7:'bB',f7:'bP',h7:'bP'},hint:'Проследите диагональ a4–b5–c6. На ней находится чёрная фигура.',explanation:'Другой путь может привести к тому же результату. Вместо привычной рекламы тестируем интерактивный вход в продукт.'}
   };
-  const files='abcdefgh', glyph={wK:'♔',wQ:'♕',wR:'♖',wB:'♗',bK:'♚',bR:'♜',bB:'♝',bN:'♞',bP:'♟'};
+  const files='abcdefgh', glyph={wK:'♔',wQ:'♕',wR:'♖',wB:'♗',bK:'♚',bR:'♜',bB:'♝',bN:'♞',bP:'♟\uFE0E'};
   const names={wK:'белый король',wQ:'белый ферзь',wR:'белая ладья',wB:'белый слон',bK:'чёрный король',bR:'чёрная ладья',bB:'чёрный слон',bN:'чёрный конь',bP:'чёрная пешка'};
   function line(from,to){
     const x=files.indexOf(from[0]),y=Number(from[1]),a=files.indexOf(to[0]),b=Number(to[1]),dx=a-x,dy=b-y;
