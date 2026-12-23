@@ -7529,3 +7529,8 @@ html {
     transform: none;
   }
 }
+
+.hub-showcase-card.is-adaptive { margin: 20px auto 0; width:100%; max-width:1100px; display:block; }
+.adaptive-preview { display:grid!important; place-items:center; min-height:140px!important; height:auto!important; background:#e8f1ff; padding:24px; }
+.adaptive-preview-path{ display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:12px; color:#08304c; }
+.adaptive-preview-path b{ background:white; padding:12px; border-radius:12px; font-size:clamp(12px,1.5vw,17px); }
