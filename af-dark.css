@@ -324,3 +324,15 @@ body{overflow-x:clip}
 
 /* Let the comet extend outside the viewport; dissolve the lower edge into the next section. */
 .hero-comet{mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%)}
+
+/* Mobile hero: give outgoing paths room to separate before the result cards. */
+@media(max-width:540px){
+ .hero-flow .flow-grid{grid-template-columns:23% 40% 37%;gap:0}
+ .hero-flow .flow-out{justify-self:end;width:clamp(85px,23vw,118px);max-width:100%}
+ .hero-flow .flow-out .flow-node{width:100%;max-width:none;padding-inline:4px;gap:4px}
+ .hero-flow .flow-out .flow-label{right:1px}
+ .hero-flow .flow-person small{white-space:nowrap;overflow-wrap:normal}
+}
+@media(max-width:360px){
+ .hero-flow .flow-out .flow-node{padding-inline:3px;gap:3px}
+}
