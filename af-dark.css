@@ -301,3 +301,19 @@ body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size
 .quiz-avatar .avatar-empty{visibility:hidden}
 @media(max-width:850px){.avatar-person>.af-emoji{font-size:168px}}
 @media(max-width:540px){.quiz-avatar{height:138px}.avatar-person>.af-emoji{font-size:162px}}
+
+/* The comet is a full-screen background, not a card outline. */
+.land-hero{position:relative;isolation:isolate;overflow:visible}
+.land-header{position:relative;z-index:2}
+.hero-flow{background:transparent;isolation:auto}
+.hero-flow::after{display:none}
+.hero-comet{display:block;position:absolute;inset:auto;left:calc(50% - 50vw);top:-80px;width:100vw;height:calc(100% + 124px);z-index:-1;pointer-events:none}
+.land-hero-copy{position:relative;z-index:1}
+#approach{position:relative;z-index:1}
+.land-demo .land-gift .gift-reveal{box-sizing:border-box;height:88px;min-height:88px;max-height:88px;display:block;overflow-wrap:anywhere;line-height:1.35}
+.land-demo .land-gift .gift-reveal strong{font-size:clamp(16px,1.4vw,19px);line-height:1.23}
+.ana-promise.ana-growth{background:#242e23;border-color:#485c42}
+.ana-promise.ana-growth strong{color:var(--green);font-size:clamp(16px,1.5vw,20px)}
+.ana-promise.ana-growth p{font-size:14px;line-height:1.45;color:var(--ink)}
+@media(max-width:850px){.hero-comet{top:-72px;height:calc(100% + 100px);opacity:.7}.hero-flow::before{opacity:.7}}
+@media(max-width:540px){.hero-comet{opacity:.58}.land-demo .land-gift .gift-reveal{height:88px;min-height:88px;max-height:88px}}

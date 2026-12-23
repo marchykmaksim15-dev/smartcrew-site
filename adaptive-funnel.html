@@ -23,25 +23,35 @@
 </div>
 <main class="land-main">
   <section class="land-section land-hero" id="start">
+    <svg class="hero-comet" viewBox="0 0 2000 1000" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="comet-body" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#b2b0d7" stop-opacity=".025"/><stop offset=".37" stop-color="#82928b" stop-opacity=".075"/><stop offset=".76" stop-color="#526d52" stop-opacity=".15"/><stop offset="1" stop-color="#749564" stop-opacity=".21"/></linearGradient>
+        <radialGradient id="comet-light" cx=".81" cy=".49" r=".65"><stop offset="0" stop-color="#87bd6e" stop-opacity=".17"/><stop offset=".38" stop-color="#405e45" stop-opacity=".13"/><stop offset="1" stop-color="#8897be" stop-opacity="0"/></radialGradient>
+        <linearGradient id="comet-trail" x1="0" x2="1"><stop offset="0" stop-color="#9f9bca" stop-opacity="0"/><stop offset=".35" stop-color="#9f9bca" stop-opacity=".08"/><stop offset=".83" stop-color="#92af80" stop-opacity=".18"/><stop offset="1" stop-color="#bedaa4" stop-opacity="0"/></linearGradient>
+        <clipPath id="comet-clip"><path d="M0 -155 C580 65 1360 215 1840 295 C1945 313 2000 373 2000 500 C2000 627 1945 687 1840 705 C1360 785 580 935 0 1155 Z"/></clipPath>
+        <filter id="comet-soft" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="13"/></filter>
+      </defs>
+      <g clip-path="url(#comet-clip)">
+        <rect width="2000" height="1000" fill="url(#comet-body)"/>
+        <rect width="2000" height="1000" fill="url(#comet-light)"/>
+        <g fill="none" stroke="url(#comet-trail)" filter="url(#comet-soft)">
+          <path d="M-50 -40 Q940 305 1980 500" stroke-width="46"/>
+          <path d="M-150 1010 Q960 695 1980 500" stroke-width="48"/>
+          <path d="M-50 320 Q1150 445 1980 500" stroke-width="22"/>
+          <path d="M-50 740 Q1150 560 1980 500" stroke-width="24"/>
+        </g>
+      </g>
+    </svg>
     <div class="land-hero-copy">
       <h1>Делаем интерспецы, которые приводят <span class="hero-people-highlight">клиентов</span></h1>
       <p class="hero-method-outcome">Интерактивные спецпроекты — это когда человек вовлекается в механику и в конце получает оффер в соответствии со своей степенью прогретости.</p>
-      <p class="hero-result-promise"><strong>Докручиваем механику, пока результат не устроит всех: вас, нас и отдел продаж 😉</strong></p>
       <a class="land-primary" href="#approach">Посмотреть, как это работает <span>↓</span></a>
     </div>
     <div class="land-hero-visual hero-flow" id="hero-flow" aria-label="Путь аудитории через интерспец">
-      <svg class="hero-comet" viewBox="0 0 2000 1000" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="comet-stroke"><stop offset="0" stop-color="#64725e" stop-opacity="0"/><stop offset=".23" stop-color="#64725e" stop-opacity=".12"/><stop offset=".65" stop-color="#64725e" stop-opacity=".44"/><stop offset="1" stop-color="#53604e" stop-opacity=".8"/></linearGradient>
-          <linearGradient id="comet-fill"><stop offset="0" stop-color="#191d19" stop-opacity="0"/><stop offset=".43" stop-color="#191d19" stop-opacity=".05"/><stop offset=".78" stop-color="#20281f" stop-opacity=".42"/><stop offset="1" stop-color="#1b201a" stop-opacity=".9"/></linearGradient>
-        </defs>
-        <path d="M0 5 C540 60 1240 170 1938 220 Q1998 225 1998 254 L1998 750 Q1998 780 1938 784 C1220 825 580 945 0 995" fill="url(#comet-fill)" stroke="url(#comet-stroke)" stroke-width="1" vector-effect="non-scaling-stroke" stroke-linecap="round"/>
-      </svg>
       <div class="flow-plot">
         <canvas id="flow-canvas" aria-hidden="true"></canvas>
         <div class="flow-grid">
           <div class="flow-in flow-mixed" aria-label="Трафик с любых источников">
-            <div class="flow-mixed-caption">Трафик с любых источников</div>
           </div>
           <div class="flow-core-wrap"><div class="flow-core" id="flow-core"><label id="logo-drop" class="flow-logo" for="hero-logo" title="Прикрепить логотип" aria-label="Перетащите или выберите ваш логотип"><span id="logo-placeholder" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.6l-9 9a5.8 5.8 0 0 1-8.2-8.2l10-10a3.9 3.9 0 0 1 5.5 5.5l-10 10a2 2 0 0 1-2.8-2.8l9.1-9.1"/></svg><small class="flow-attach-label">Прикрепить логотип</small></span><img id="logo-preview" alt="Ваш логотип" hidden><strong id="flow-project-title">Интерспец</strong></label><input id="hero-logo" class="flow-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" aria-label="Выбрать логотип"></div></div>
           <div class="flow-column flow-out" id="hero-choices" role="group" aria-label="Степень готовности посетителей"><div class="flow-label">На выходе</div>
@@ -106,7 +116,7 @@
               <div class="ana-funnel-focus"><div><span>Выбор целевого действия</span><b>95 · 9,5%</b></div><i style="--pct:9.5%"></i></div>
               <div><div><span>Заявка</span><b>38 · 3,8%</b></div><i style="--pct:3.8%"></i></div>
             </div>
-            <div class="ana-growth"><span>И делаем выводы</span><strong>−75% после интерактива</strong><p>Точка роста: только 95 из 380 переходят к целевому действию. Проверяем, какой оффер и следующий шаг сработают лучше.</p></div>
+            <div class="ana-growth ana-promise"><strong>Понимаем каждый шаг интерспеца</strong><p>Докручиваем механику, пока результат не устроит всех: вас, нас и отдел продаж 😉</p></div>
           </div>
         </div>
 

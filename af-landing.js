@@ -35,14 +35,14 @@ function layoutFlow(){
  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
  const pt=(rect,side)=>({x:(side==='left'?rect.left:rect.right)-r.left,y:rect.top+rect.height/2-r.top});
  const mid=pt(c,'left'),end=pt(c,'right');
- stream={x:Math.max(1,m.left-r.left),end:mid.x-2,y:mid.y,spread:Math.max(23,Math.min(56,c.height*.24))};
+ stream={x:Math.max(1,m.left-r.left),end:mid.x-2,y:mid.y,spread:Math.max(27,Math.min(76,c.height*.33))};
  routes=outgoing.map((n,i)=>({a:end,b:pt(n.getBoundingClientRect(),'left'),color:hues[i],i}));
  if(reduced)drawFlow(0);
 }
 function drawMixed(time){
  if(!stream)return;const {x,end,y,spread}=stream,L=end-x;if(L<10)return;
- const head=Math.min(30,L*.24),neck=end-head,shaft=spread*.52;
- const g=ctx.createLinearGradient(x,0,end,0);g.addColorStop(0,'#9d95ff00');g.addColorStop(.45,'#9d95ff4d');g.addColorStop(.82,'#a5a0ff82');g.addColorStop(1,'#c7c1ffdb');
+ const head=Math.min(30,L*.24),neck=end-head,shaft=spread*.62;
+ const g=ctx.createLinearGradient(x,0,end,0);g.addColorStop(0,'#9d95ff28');g.addColorStop(.36,'#9d95ff91');g.addColorStop(.82,'#a5a0ffc8');g.addColorStop(1,'#c7c1fff4');
  ctx.beginPath();ctx.moveTo(x,y-spread*.86);ctx.bezierCurveTo(x+L*.3,y-spread,x+L*.52,y-shaft,neck,y-shaft);ctx.lineTo(neck,y-spread*.76);ctx.lineTo(end,y);ctx.lineTo(neck,y+spread*.76);ctx.lineTo(neck,y+shaft);ctx.bezierCurveTo(x+L*.52,y+shaft,x+L*.3,y+spread,x,y+spread*.86);ctx.closePath();ctx.fillStyle=g;ctx.fill();
  ctx.save();ctx.clip();
  for(let i=0;i<46;i++){
