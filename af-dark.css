@@ -317,3 +317,7 @@ body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size
 .ana-promise.ana-growth p{font-size:14px;line-height:1.45;color:var(--ink)}
 @media(max-width:850px){.hero-comet{top:-72px;height:calc(100% + 100px);opacity:.7}.hero-flow::before{opacity:.7}}
 @media(max-width:540px){.hero-comet{opacity:.58}.land-demo .land-gift .gift-reveal{height:88px;min-height:88px;max-height:88px}}
+
+/* Full-bleed artwork must not introduce horizontal page scrolling. */
+body{overflow-x:clip}
+@media(min-width:851px){.hero-comet{top:-150px;height:calc(100% + 194px)}}
