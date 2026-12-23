@@ -59,14 +59,14 @@
     }
     function choose(square){
       if(solved||disposed)return;
-      if(square===p.from){selected=true;feedback.textContent='Ферзь выбран. Куда пойдём?';emit('chess_select',{square});paint();return;}
+      if(square===p.from){selected=true;feedback.textContent=config.demo?'':'Ферзь выбран. Куда пойдём?';emit('chess_select',{square});paint();return;}
       if(!selected){emit('chess_unselected',{square});feedback.textContent='Сначала нажмите на белого ферзя.';return;}
       attempts++;
       const correct=square===p.to&&valid(p);
       emit('chess_attempt',{from:p.from,to:square,correct,attempt:attempts});
       if(!correct){wrong++;feedback.textContent=canMove(pieces,p.from,square)?'Так ферзь ходит, но задача не решена. Нужно одновременно взять фигуру и дать шах.':'Этот ход невозможен. Ферзь ходит по прямой или диагонали, не перепрыгивая фигуры.';return;}
       solved=true;solvedMs=Math.round(now()-start);delete pieces[p.from];pieces[p.to]='wQ';paint();
-      feedback.classList.add('is-success');feedback.textContent=config.demo?'Шах! '+p.notation:'Шах! '+p.notation+' · '+p.explanation;
+      feedback.classList.add('is-success');feedback.textContent=config.demo?'':'Шах! '+p.notation+' · '+p.explanation;
       hint.hidden=true;next.hidden=Boolean(config.demo);header.lastChild.textContent='Шах ✓';emit('chess_complete',{move:p.notation,attempts,wrong,hints,durationMs:solvedMs});
       if(!config.demo)next.focus({preventScroll:true});
     }

@@ -281,3 +281,23 @@ body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size
 .land-camera-button:hover{transform:none}
 @media(max-width:850px){.hero-flow{padding-inline:10px}.flow-mixed-caption{font-size:14px}.avatar-person>.af-emoji{font-size:145px}}
 @media(max-width:540px){.hero-flow{padding-inline:5px}.flow-grid{grid-template-columns:minmax(0,.77fr) minmax(0,1.25fr) minmax(0,1fr);gap:clamp(10px,3vw,18px)}.flow-mixed-caption{transform:translateY(-39px);font-size:11px}.flow-core .flow-logo.has-photo img{height:64%}.quiz-avatar{height:126px}.avatar-person>.af-emoji{font-size:140px}.budget-note-top{font-size:13px}}
+
+/* Comet silhouette: the right edge remains structured, the tail opens to the left. */
+.hero-comet{position:absolute;display:none;pointer-events:none;z-index:-1}
+@media(min-width:851px){
+ .land-hero{position:relative;isolation:isolate;overflow:clip}
+ .hero-flow{background:radial-gradient(ellipse at 68% 43%,#253b2a50,transparent 65%);isolation:auto}
+ .hero-flow::after{display:none}
+ .hero-comet{display:block;width:208%;height:178%;right:0;top:-39%}
+ .land-hero-copy{position:relative;z-index:2}
+ .flow-mixed-caption{transform:translateY(-76px)}
+}
+@media(max-width:850px){.flow-mixed-caption{transform:translateY(-67px)}}
+@media(max-width:540px){.flow-mixed-caption{transform:translateY(-49px)}}
+.quiz-avatar{height:142px}
+.quiz-avatar .avatar-person{transform:translateY(17px)}
+.avatar-person>.af-emoji{font-size:clamp(150px,14vw,185px)}
+.quiz-avatar .avatar-slots{top:26%;bottom:auto;z-index:2}
+.quiz-avatar .avatar-empty{visibility:hidden}
+@media(max-width:850px){.avatar-person>.af-emoji{font-size:168px}}
+@media(max-width:540px){.quiz-avatar{height:138px}.avatar-person>.af-emoji{font-size:162px}}

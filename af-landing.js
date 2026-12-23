@@ -35,18 +35,18 @@ function layoutFlow(){
  canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
  const pt=(rect,side)=>({x:(side==='left'?rect.left:rect.right)-r.left,y:rect.top+rect.height/2-r.top});
  const mid=pt(c,'left'),end=pt(c,'right');
- stream={x:Math.max(1,m.left-r.left),end:mid.x-2,y:mid.y,spread:Math.max(14,Math.min(33,c.height*.18))};
+ stream={x:Math.max(1,m.left-r.left),end:mid.x-2,y:mid.y,spread:Math.max(23,Math.min(56,c.height*.24))};
  routes=outgoing.map((n,i)=>({a:end,b:pt(n.getBoundingClientRect(),'left'),color:hues[i],i}));
  if(reduced)drawFlow(0);
 }
 function drawMixed(time){
  if(!stream)return;const {x,end,y,spread}=stream,L=end-x;if(L<10)return;
- const head=Math.min(24,L*.21),neck=end-head,shaft=spread*.43;
+ const head=Math.min(30,L*.24),neck=end-head,shaft=spread*.52;
  const g=ctx.createLinearGradient(x,0,end,0);g.addColorStop(0,'#9d95ff00');g.addColorStop(.45,'#9d95ff4d');g.addColorStop(.82,'#a5a0ff82');g.addColorStop(1,'#c7c1ffdb');
  ctx.beginPath();ctx.moveTo(x,y-spread*.86);ctx.bezierCurveTo(x+L*.3,y-spread,x+L*.52,y-shaft,neck,y-shaft);ctx.lineTo(neck,y-spread*.76);ctx.lineTo(end,y);ctx.lineTo(neck,y+spread*.76);ctx.lineTo(neck,y+shaft);ctx.bezierCurveTo(x+L*.52,y+shaft,x+L*.3,y+spread,x,y+spread*.86);ctx.closePath();ctx.fillStyle=g;ctx.fill();
  ctx.save();ctx.clip();
- for(let i=0;i<32;i++){
-  const t=reduced?(i+.5)/32:((time/(1800+(i%5)*170)+i*.173)%1);
+ for(let i=0;i<46;i++){
+  const t=reduced?(i+.5)/46:((time/(1800+(i%5)*170)+i*.173)%1);
   const px=x+L*t, offset=Math.sin(i*2.39+t*5.6)*spread*.8*(1-t),py=y+offset;
   ctx.globalAlpha=Math.min(1,t*5,(1-t)*9)*(.45+(i%4)*.16);ctx.fillStyle=hues[i%3];ctx.shadowBlur=8;ctx.shadowColor=hues[i%3];ctx.beginPath();ctx.arc(px,py,1.6+(i%3)*.65,0,Math.PI*2);ctx.fill();
  }
