@@ -24,13 +24,42 @@ const flowCopy={cold:'Интерес только формируется — п�
 let picked=null,logoActive=false;
 const flowDefault=()=>'';
 const flow=$('hero-flow'),canvas=$('flow-canvas'),ctx=canvas.getContext('2d'),plot=flow.querySelector('.flow-plot'),core=$('flow-core');
-const incoming=[...flow.querySelectorAll('.flow-source')],outgoing=[...flow.querySelectorAll('.flow-person')];
+const mixed=flow.querySelector('.flow-mixed'),outgoing=[...flow.querySelectorAll('.flow-person')];
 const hues=['#9d95ff','#fec5fb','#abff84'];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 $('hero-choices').addEventListener('click',e=>{const b=e.target.closest('button[data-ready]');if(!b)return;picked=picked===b.dataset.ready?null:b.dataset.ready;if(picked)window.AFAnalytics?.complete('audience');outgoing.forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.ready===picked)));$('flow-explain').textContent=picked?flowCopy[picked]:flowDefault();if(reduced)drawFlow(0);window.AFAnalytics?.record('Схема интерспеца',picked?'Изучил: '+b.textContent.trim():'Закрыл пояснение','click');});
-let routes=[],width=0,height=0;
-function layoutFlow(){const r=plot.getBoundingClientRect(),c=core.getBoundingClientRect();width=r.width;height=r.height;const dpr=Math.min(devicePixelRatio||1,2);canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);const pt=(rect,side)=>({x:(side==='left'?rect.left:rect.right)-r.left,y:rect.top+rect.height/2-r.top});const mid=pt(c,'left'),end=pt(c,'right');routes=[...incoming.map((n,i)=>({a:pt(n.getBoundingClientRect(),'right'),b:mid,color:'#9d95ff',i,stage:0})),...outgoing.map((n,i)=>({a:end,b:pt(n.getBoundingClientRect(),'left'),color:hues[i],i,stage:1}))];if(reduced)drawFlow(0);}
-function drawFlow(time){ctx.clearRect(0,0,width,height);for(const route of routes){const {a,b,color,i,stage}=route;const delta=b.x-a.x,k=Math.max(7,delta*.53),c1={x:a.x+k,y:a.y},c2={x:b.x-k,y:b.y};const faded=stage===1&&picked&&outgoing[i].dataset.ready!==picked;ctx.globalAlpha=faded?.22:1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.bezierCurveTo(c1.x,c1.y,c2.x,c2.y,b.x,b.y);ctx.strokeStyle=color+'55';ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(b.x-2,b.y);ctx.lineTo(b.x-9,b.y-4);ctx.lineTo(b.x-9,b.y+4);ctx.closePath();ctx.fill();for(let j=0;j<3;j++){const t=reduced?.52:((time/2400+i*.29+j*.33+stage*.22)%1),u=1-t,x=u*u*u*a.x+3*u*u*t*c1.x+3*u*t*t*c2.x+t*t*t*b.x,y=u*u*u*a.y+3*u*u*t*c1.y+3*u*t*t*c2.y+t*t*t*b.y;ctx.beginPath();ctx.globalAlpha=(faded?.18:1)*Math.min(1,t*8,(1-t)*8);ctx.shadowBlur=12;ctx.shadowColor=color;ctx.fillStyle=color;ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;}ctx.globalAlpha=1;}}
+let routes=[],stream=null,width=0,height=0;
+function layoutFlow(){
+ const r=plot.getBoundingClientRect(),c=core.getBoundingClientRect(),m=mixed.getBoundingClientRect();
+ width=r.width;height=r.height;const dpr=Math.min(devicePixelRatio||1,2);
+ canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+ const pt=(rect,side)=>({x:(side==='left'?rect.left:rect.right)-r.left,y:rect.top+rect.height/2-r.top});
+ const mid=pt(c,'left'),end=pt(c,'right');
+ stream={x:Math.max(1,m.left-r.left),end:mid.x-2,y:mid.y,spread:Math.max(14,Math.min(33,c.height*.18))};
+ routes=outgoing.map((n,i)=>({a:end,b:pt(n.getBoundingClientRect(),'left'),color:hues[i],i}));
+ if(reduced)drawFlow(0);
+}
+function drawMixed(time){
+ if(!stream)return;const {x,end,y,spread}=stream,L=end-x;if(L<10)return;
+ const head=Math.min(24,L*.21),neck=end-head,shaft=spread*.43;
+ const g=ctx.createLinearGradient(x,0,end,0);g.addColorStop(0,'#9d95ff00');g.addColorStop(.45,'#9d95ff4d');g.addColorStop(.82,'#a5a0ff82');g.addColorStop(1,'#c7c1ffdb');
+ ctx.beginPath();ctx.moveTo(x,y-spread*.86);ctx.bezierCurveTo(x+L*.3,y-spread,x+L*.52,y-shaft,neck,y-shaft);ctx.lineTo(neck,y-spread*.76);ctx.lineTo(end,y);ctx.lineTo(neck,y+spread*.76);ctx.lineTo(neck,y+shaft);ctx.bezierCurveTo(x+L*.52,y+shaft,x+L*.3,y+spread,x,y+spread*.86);ctx.closePath();ctx.fillStyle=g;ctx.fill();
+ ctx.save();ctx.clip();
+ for(let i=0;i<32;i++){
+  const t=reduced?(i+.5)/32:((time/(1800+(i%5)*170)+i*.173)%1);
+  const px=x+L*t, offset=Math.sin(i*2.39+t*5.6)*spread*.8*(1-t),py=y+offset;
+  ctx.globalAlpha=Math.min(1,t*5,(1-t)*9)*(.45+(i%4)*.16);ctx.fillStyle=hues[i%3];ctx.shadowBlur=8;ctx.shadowColor=hues[i%3];ctx.beginPath();ctx.arc(px,py,1.6+(i%3)*.65,0,Math.PI*2);ctx.fill();
+ }
+ ctx.restore();ctx.globalAlpha=1;
+}
+function drawFlow(time){
+ ctx.clearRect(0,0,width,height);drawMixed(time);
+ for(const {a,b,color,i} of routes){
+  const k=Math.max(7,(b.x-a.x)*.53),c1={x:a.x+k,y:a.y},c2={x:b.x-k,y:b.y},faded=picked&&outgoing[i].dataset.ready!==picked;
+  ctx.globalAlpha=faded?.22:1;ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.bezierCurveTo(c1.x,c1.y,c2.x,c2.y,b.x,b.y);ctx.strokeStyle=color+'77';ctx.lineWidth=1.6;ctx.stroke();ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(b.x-2,b.y);ctx.lineTo(b.x-9,b.y-4);ctx.lineTo(b.x-9,b.y+4);ctx.closePath();ctx.fill();
+  for(let j=0;j<3;j++){const t=reduced?.52:((time/2400+i*.29+j*.33)%1),u=1-t,x=u*u*u*a.x+3*u*u*t*c1.x+3*u*t*t*c2.x+t*t*t*b.x,y=u*u*u*a.y+3*u*u*t*c1.y+3*u*t*t*c2.y+t*t*t*b.y;ctx.beginPath();ctx.globalAlpha=(faded?.18:1)*Math.min(1,t*8,(1-t)*8);ctx.shadowBlur=12;ctx.shadowColor=color;ctx.fillStyle=color;ctx.arc(x,y,2.4,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;}ctx.globalAlpha=1;
+ }
+}
 if(ctx){layoutFlow();new ResizeObserver(layoutFlow).observe(plot);if(!reduced){const animate=t=>{drawFlow(t);requestAnimationFrame(animate);};requestAnimationFrame(animate);}}
 // Local-only logo preview; the file is never transferred to a server.
 const logoInput=$('hero-logo'),logoDrop=$('logo-drop'),logoPreview=$('logo-preview'),logoPlaceholder=$('logo-placeholder');let activeLogoUrl=null;
@@ -39,14 +68,14 @@ async function showLogo(file){
  if(!['image/png','image/jpeg','image/webp','image/gif','image/svg+xml'].includes(file.type)||file.size>10*1024*1024){window.AFAnalytics?.record('Логотип','Неподдерживаемый формат или размер','logo');$('flow-explain').textContent='Выберите изображение PNG, JPG, WebP, GIF или SVG до 10 МБ.';return;}
  const url=URL.createObjectURL(file),test=new Image();test.src=url;
  try{await test.decode();}catch(e){window.AFAnalytics?.record('Логотип','Не удалось открыть изображение','logo');URL.revokeObjectURL(url);$('flow-explain').textContent='Не удалось открыть логотип. Попробуйте другое изображение.';return;}
- if(activeLogoUrl)URL.revokeObjectURL(activeLogoUrl);activeLogoUrl=url;logoPreview.src=url;logoPreview.hidden=false;logoPlaceholder.hidden=true;logoDrop.classList.add('has-logo');core.classList.add('has-logo');logoDrop.setAttribute('aria-label','Заменить ваш логотип');logoActive=true;window.AFAnalytics?.complete('logo');window.AFAnalytics?.record('Логотип','Добавил логотип в интерспец','logo');$('flow-project-title').textContent='Ваш интерспец';$('flow-explain').textContent=flowDefault();picked=null;outgoing.forEach(x=>x.setAttribute('aria-pressed','false'));layoutFlow();
+ if(activeLogoUrl)URL.revokeObjectURL(activeLogoUrl);activeLogoUrl=url;logoPreview.src=url;logoPreview.hidden=false;logoPlaceholder.hidden=true;logoDrop.classList.add('has-logo');logoDrop.classList.toggle('has-photo',!['image/png','image/svg+xml'].includes(file.type));core.classList.add('has-logo');logoDrop.setAttribute('aria-label','Заменить ваш логотип');logoActive=true;window.AFAnalytics?.complete('logo');window.AFAnalytics?.record('Логотип','Добавил логотип в интерспец','logo');$('flow-project-title').textContent='Ваш интерспец';$('flow-explain').textContent=flowDefault();picked=null;outgoing.forEach(x=>x.setAttribute('aria-pressed','false'));layoutFlow();
 }
 logoInput.addEventListener('change',()=>{showLogo(logoInput.files[0]);logoInput.value='';});
 for(const name of ['dragenter','dragover'])logoDrop.addEventListener(name,e=>{e.preventDefault();logoDrop.classList.add('dragover');if(e.dataTransfer)e.dataTransfer.dropEffect='copy';});
 logoDrop.addEventListener('dragleave',()=>logoDrop.classList.remove('dragover'));
 logoDrop.addEventListener('drop',e=>{e.preventDefault();logoDrop.classList.remove('dragover');showLogo(e.dataTransfer.files[0]);});
 const goalCopies={
- volume:{title:'Расширим воронку сверху',description:'Вовлекаем тех, кто пока не готов к покупке, и предлагаем им следующий шаг — от подписки до заявки.',base:'Обычный сайт',next:'С интерспецом',context:'Одна и та же выборка',rows:[[['4','заявки',20],['2','запроса на звонок',10],['5','подписок на соцсети и рассылку',25]],[['12','заявок',60],['20','запросов на звонок',100],['20','подписок на соцсети и рассылку',100]]],result:'11 → 52',detail:'целевых действия · сценарная оценка'},
+ volume:{title:'Расширим воронку сверху',description:'Вовлекаем тех, кто пока не готов к покупке, и предлагаем им следующий шаг: от подписки до заявки.',base:'Сайт заказчика',next:'С интерспецом',context:'Одна и та же выборка',rows:[[['4','заявки',20],['2','запроса на звонок',10],['5','подписок на соцсети и рассылку',25]],[['12','заявок',60],['20','запросов на звонок',100],['20','подписок на соцсети и рассылку',100]]],result:'11 → 52',detail:'целевых действия · сценарная оценка'},
  quality:{title:'Прогреем до заявки',description:'Выясняем потребность, показываем релевантные аргументы и только тогда просим контакт',base:'Прямая форма',next:'Прогрев в интерактиве',context:'Одна и та же выборка',rows:[[['20','всего заявок',100],['5','подтвердили интерес',25],['2','готовы к консультации',10]],[['20','всего заявок',100],['13','подтвердили интерес',65],['8','готовы к консультации',40]]],result:'25% → 65%',detail:'доля заявок с подтверждённым интересом · сценарная оценка'},
  explore:{title:'Откроем новые каналы',description:'Интерспец помогает выйти на аудиторию там, где прямая реклама продукта не работает.',base:'Прямая реклама',next:'С интерспецом',context:'Одни и те же каналы',rows:[[['◐','Контекстная реклама',58],['◐','Таргетированная реклама',44],['—','Тематические сообщества',0],['—','Контент и авторы',0]],[['✓','Контекстная реклама',100],['✓','Таргетированная реклама',100],['✓','Тематические сообщества',100],['✓','Контент и авторы',100]]],result:'2 → 4',detail:'потенциальных канала для тестирования · условная иллюстрация'}
 };
@@ -116,7 +145,7 @@ function gift(){
  deck.forEach((p,i)=>{
   const card=el('div','scratch-card'),under=el('div','scratch-prize');const prizeIcon=el('b');if(p[0]==='10%')prizeIcon.textContent=p[0];else prizeIcon.append(iconNode(p[0]));under.append(prizeIcon,el('span','',p[1]));card.append(under);
   const c=el('canvas','scratch-canvas');c.width=180;c.height=180;c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Стереть карточку '+(i+1)+'; клавиша Enter раскрывает её');card.append(c);
-  const ctx=c.getContext('2d');const grad=ctx.createLinearGradient(0,0,180,180);grad.addColorStop(0,'#aaa1ff');grad.addColorStop(.55,'#625aa9');grad.addColorStop(1,'#eec7f2');ctx.fillStyle=grad;ctx.fillRect(0,0,180,180);ctx.strokeStyle='#ffffff28';for(let j=-180;j<360;j+=12){ctx.beginPath();ctx.moveTo(j,0);ctx.lineTo(j+180,180);ctx.stroke();}ctx.fillStyle='#fffce1';ctx.font='bold 54px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',90,82);ctx.font='13px Arial';ctx.fillText('СОТРИ',90,133);
+  const ctx=c.getContext('2d');const grad=ctx.createLinearGradient(0,0,180,180);grad.addColorStop(0,'#aaa1ff');grad.addColorStop(.55,'#625aa9');grad.addColorStop(1,'#eec7f2');ctx.fillStyle=grad;ctx.fillRect(0,0,180,180);ctx.strokeStyle='#ffffff28';for(let j=-180;j<360;j+=12){ctx.beginPath();ctx.moveTo(j,0);ctx.lineTo(j+180,180);ctx.stroke();}ctx.fillStyle='#fffce1';ctx.font='bold 54px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('?',90,82);ctx.font='13px Arial';ctx.fillText('СТЕРЕТЬ ЗДЕСЬ',90,133);
   let wiping=false,last=null;
   function selectCard(){if(opened.has(i))return false;if(!chosen.has(i)){if(chosen.size>=2)return false;chosen.add(i);window.AFAnalytics?.complete('gift');window.AFAnalytics?.record('Подарки','Выбрал карточку '+(i+1),'gift');if(chosen.size===2)[...grid.children].forEach((other,k)=>{if(!chosen.has(k)){other.classList.add('is-muted');other.querySelector('canvas').tabIndex=-1;}});}return true;}
   function finish(){if(opened.has(i)||!chosen.has(i))return;opened.add(i);window.AFAnalytics?.gift(deck[i][1],opened.size);card.classList.add('is-open');c.style.opacity='0';c.style.pointerEvents='none';c.tabIndex=-1;reveal.replaceChildren(el('strong','',[...opened].map(k=>deck[k][1]).join(' + ')));if(opened.size<2)reveal.append(el('span','','Сотри ещё одну карточку.'));}

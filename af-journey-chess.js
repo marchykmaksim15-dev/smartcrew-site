@@ -30,8 +30,8 @@
     const headline=el('h2','afch-title',p.title);
     const instruction=el('p','afg-instruction','Возьмите ферзём '+p.target+' и поставьте шах чёрному королю.');
     const board=el('div','afch-board');board.setAttribute('role','group');board.setAttribute('aria-label','Шахматная доска, белые ходят');
-    const feedback=el('p','afch-feedback','Прямо в браузере');feedback.setAttribute('aria-live','polite');
-    const controls=el('div','afch-controls'),hint=btn('afch-hint','Подсказка →'),next=btn('afg-next','Продолжить →');next.hidden=true;controls.append(hint,next);
+    const feedback=el('p','afch-feedback','');feedback.setAttribute('aria-live','polite');
+    const controls=el('div','afch-controls'),hint=btn('afch-hint','Подсказка →'),next=btn('afg-next','Продолжить →');next.hidden=true;hint.hidden=Boolean(config.demo);controls.append(hint,next);
     const caption=el('div','afch-caption');caption.append(el('span','','♕  Белый ферзь'),el('span','','♚  Чёрный король'));
     shell.append(header,headline,instruction,board,caption,feedback,controls);
     const cells={};
@@ -103,3 +103,4 @@
   }
   return {mount,puzzles,line,canMove,valid};
 });
+

@@ -25,18 +25,16 @@
   <section class="land-section land-hero" id="start">
     <div class="land-hero-copy">
       <h1>Делаем интерспецы, которые приводят <span class="hero-people-highlight">клиентов</span></h1>
-      <p class="hero-method-outcome">Это когда человек вовлекается в механику и в конце получает оффер в соответствии со своей степенью прогретости.</p>
-      <p class="hero-result-promise"><strong>Докручиваем механику, пока результат не устроит вас, нас и ваш отдел продаж.</strong></p>
+      <p class="hero-method-outcome">Интерактивные спецпроекты, в которых человек вовлекается в механику и получает оффер в соответствии со своей степенью прогретости.</p>
+      <p class="hero-result-promise"><strong>Докручиваем механику, пока результат не устроит всех: вас, нас и отдел продаж 😉</strong></p>
       <a class="land-primary" href="#approach">Посмотреть, как это работает <span>↓</span></a>
     </div>
     <div class="land-hero-visual hero-flow" id="hero-flow" aria-label="Путь аудитории через интерспец">
       <div class="flow-plot">
         <canvas id="flow-canvas" aria-hidden="true"></canvas>
         <div class="flow-grid">
-          <div class="flow-column flow-in"><div class="flow-label">Входящий поток</div>
-            <div class="flow-node flow-source"><i aria-hidden="true" data-af-icon="arrow"></i><span>Реклама</span></div>
-            <div class="flow-node flow-source"><i aria-hidden="true" data-af-icon="target"></i><span>Соцсети</span></div>
-            <div class="flow-node flow-source"><i aria-hidden="true" data-af-icon="window"></i><span>Ваш сайт</span></div>
+          <div class="flow-in flow-mixed" aria-label="Трафик с любых источников">
+            <div class="flow-mixed-caption">Трафик с любых источников</div>
           </div>
           <div class="flow-core-wrap"><div class="flow-core" id="flow-core"><label id="logo-drop" class="flow-logo" for="hero-logo" title="Прикрепить логотип" aria-label="Перетащите или выберите ваш логотип"><span id="logo-placeholder" aria-hidden="true"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.6l-9 9a5.8 5.8 0 0 1-8.2-8.2l10-10a3.9 3.9 0 0 1 5.5 5.5l-10 10a2 2 0 0 1-2.8-2.8l9.1-9.1"/></svg><small class="flow-attach-label">Прикрепить логотип</small></span><img id="logo-preview" alt="Ваш логотип" hidden><strong id="flow-project-title">Интерспец</strong></label><input id="hero-logo" class="flow-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" aria-label="Выбрать логотип"></div></div>
           <div class="flow-column flow-out" id="hero-choices" role="group" aria-label="Степень готовности посетителей"><div class="flow-label">На выходе</div>
@@ -49,7 +47,7 @@
       <div class="flow-method">
         <div class="flow-expertise">
           <h2>Как так получается?</h2>
-          <p>У нас большой опыт в перформанс-маркетинге. Уже <strong>7 лет</strong> используем опросы и игровые механики для лидгена. А с <strong>ИИ</strong> можем глубже анализировать поведение аудитории и быстрее адаптировать механику.</p>
+          <p>Наш опыт преимущественно связан с перформанс-маркетингом. И для этого уже <strong>7 лет</strong> используем опросы и игровые механики. А с <strong>ИИ</strong> вышли на новый уровень: можем глубже анализировать поведение аудитории и быстрее адаптировать механику.</p>
         </div>
         <p class="flow-explain" id="flow-explain" aria-live="polite"></p>
       </div>
@@ -63,14 +61,14 @@
       <button type="button" data-goal="explore" aria-pressed="false"><span data-af-icon="spark"></span> Новый канал</button>
     </div>
     <div class="land-adapt">
-      <div class="land-adapt-copy" id="adapt-copy" data-theme="volume" aria-live="polite"><h3 id="adapt-title">Расширим воронку сверху</h3><p id="adapt-description">Вовлекаем тех, кто пока не готов к покупке, и предлагаем им следующий шаг — от подписки до заявки.</p></div>
+      <div class="land-adapt-copy" id="adapt-copy" data-theme="volume" aria-live="polite"><h3 id="adapt-title">Расширим воронку сверху</h3><p id="adapt-description">Вовлекаем тех, кто пока не готов к покупке, и предлагаем им следующий шаг: от подписки до заявки.</p></div>
       <div class="land-comparison" id="comparison" aria-live="polite"></div>
     </div>
   </section>
   <section class="land-section" id="mechanics">
-    <div class="land-section-head mechanics-head"><div><h2>Как вовлекаем людей и понимаем, что им нужно</h2><p>Не ограничены готовыми шаблонами. Создаём механику под продукт, аудиторию и задачу.</p></div></div><div class="mechanics-label"><span data-af-icon="spark"></span>Попробуйте несколько наших механик</div>
+    <div class="land-section-head mechanics-head"><div><h2>Как вовлекаем людей и понимаем, что им нужно</h2><p>Не ограничены готовыми шаблонами. Создаём механику под продукт, аудиторию и задачу.</p></div></div><div class="mechanics-label"><span data-af-icon="spark"></span>Ниже примеры механик, повзаимодействуйте</div>
     <div class="land-demos">
-      <article class="land-demo"><div class="land-demo-head"><h3>Игра — удерживаем внимание</h3><button class="land-reset" type="button" id="chess-reset" aria-label="Начать шахматную задачу заново">↻</button></div><div id="chess-demo" class="land-demo-body"></div><p class="land-demo-note">Измеряем попытки, время и использование подсказок.</p></article>
+      <article class="land-demo"><div class="land-demo-head"><h3>Игра — удерживаем внимание</h3><button class="land-reset" type="button" id="chess-reset" aria-label="Начать шахматную задачу заново">↻</button></div><div id="chess-demo" class="land-demo-body"></div><p class="land-demo-note">Измеряем всё, что можем: попытки, паттерны, использование подсказок.</p></article>
       <article class="land-demo"><div class="land-demo-head"><h3>Опрос — узнаём интересы</h3><button class="land-reset" type="button" id="quiz-reset" aria-label="Начать опрос заново">↻</button></div><div id="quiz-demo" class="land-demo-body land-quiz"></div><p class="land-demo-note">Учитываем ответы и предлагаем то, что сейчас интересно человеку.</p></article>
       <article class="land-demo"><div class="land-demo-head"><h3>Подарок — мотивируем к действию</h3><button class="land-reset" type="button" id="gift-reset" aria-label="Начать выбор подарка заново">↻</button></div><div id="gift-demo" class="land-demo-body land-gift"></div><p class="land-demo-note">Проверяем, какие стимулы мотивируют к следующему шагу.</p></article>
     </div>
@@ -93,8 +91,8 @@
           <div class="ana-card"><div class="ana-card-head"><h3>Путь посетителя</h3><span id="ana-events-label">0 действий</span></div>
             <ol id="ana-events" class="ana-events" tabindex="0" aria-label="История действий за текущую сессию"></ol>
           </div>
-          <div class="ana-card ana-live-funnel"><div class="ana-card-head"><h3>Сквозная воронка</h3><span class="ana-accent">Пример · 1 000 визитов</span></div>
-            <div class="ana-funnel">
+          <div class="ana-card ana-live-funnel"><div class="ana-card-head"><h3>Сквозная воронка</h3><span class="ana-accent">Мы видим, как продвигаются люди по воронке</span></div>
+            <div class="ana-funnel" aria-label="Иллюстративная воронка на 1000 визитов"><small class="ana-funnel-example">Демо-данные</small>
               <div><div><span>Вход на интерспец</span><b>1 000 · 100%</b></div><i style="--pct:100%"></i></div>
               <div><div><span>Начало интерактива</span><b>620 · 62%</b></div><i style="--pct:62%"></i></div>
               <div><div><span>Завершение интерактива</span><b>380 · 38%</b></div><i style="--pct:38%"></i></div>
@@ -113,7 +111,6 @@
       <article><span class="ana-data-icon" data-af-icon="pulse"></span><h3>Как взаимодействует</h3><p>Время ответа, выборы, ошибки, точки выхода.</p></article>
       <article><span class="ana-data-icon" data-af-icon="path"></span><h3>Что конвертирует</h3><p>Заявки, стоимость лида, качество и продажи при интеграции с CRM.</p></article>
     </div>
-    <div class="ana-bottom"><span>Реклама</span><i>→</i><span>Интерактив</span><i>→</i><span>Данные</span><i>→</i><strong>Следующая гипотеза <span data-af-icon="arrow"></span></strong></div>
   </section>
   <section class="land-section" id="formats">
     <div class="land-section-head"><h2>Как можем запустить интерспец</h2></div>
@@ -141,12 +138,12 @@
     </div>
   </section>
   <section class="land-section land-estimate" id="estimate">
-    <div class="land-section-head"><h2>Давайте сделаем интерспец для вас</h2></div>
+    <div class="land-section-head"><h2>Делаем интерспец для вас?</h2></div>
     <div class="land-calculator">
       <div class="land-calc-main">
         <div class="land-calc-step"><div class="land-step-title"><span>1</span><h3>Выберите формат</h3></div><div id="calc-formats" class="land-calc-options"><button type="button" data-format="external" aria-pressed="false"><span data-af-icon="arrow"></span> Отдельный интерспец</button><button type="button" data-format="embedded" aria-pressed="false"><span data-af-icon="window"></span> Встраивание в сайт</button></div></div>
         <div class="land-calc-step"><div class="land-step-title"><span>2</span><h3>Ваша сфера</h3></div><div id="industries" class="land-industries"></div></div>
-        <div class="land-calc-step"><div class="land-step-title"><span>3</span><h3>Какой бюджет планируете?</h3></div><div class="land-budget"><div class="land-scale-art" id="scale-art" aria-hidden="true"></div><div class="land-budget-top"><output id="budget-value" for="budget">250 000 ₽</output><span id="budget-scale">Тест</span></div><input id="budget" type="range" min="0" max="4" step="1" value="0" aria-label="Планируемый бюджет"><div class="land-budget-labels"><span id="budget-min">250 тыс.</span><span id="budget-max">2 млн+</span></div><div id="budget-deliverables" class="budget-deliverables"></div><p id="budget-note" class="land-small">50% бюджета — на маркетинг. По вашей текущей стоимости лида спрогнозируем объём лидов на тесте и зафиксируем согласованный KPI.</p></div></div>
+        <div class="land-calc-step"><div class="land-step-title"><span>3</span><h3>Какой бюджет планируете?</h3></div><p id="budget-note" class="land-small budget-note-top">50% бюджета — на маркетинг. По вашей текущей стоимости лида согласуем количество лидов и зафиксируем KPI до запуска.</p><div class="land-budget"><div class="land-scale-art" id="scale-art" aria-hidden="true"></div><div class="land-budget-top"><output id="budget-value" for="budget">250 000 ₽</output><span id="budget-scale">Тест</span></div><input id="budget" type="range" min="0" max="4" step="1" value="0" aria-label="Планируемый бюджет"><div class="land-budget-labels"><span id="budget-min">250 тыс.</span><span id="budget-max">2 млн+</span></div><div id="budget-deliverables" class="budget-deliverables"></div></div></div>
         <div class="land-calc-step"><div class="land-step-title"><span>4</span><h3>От каких проблем хотите избавиться?</h3></div><p class="land-small">Перетащите их в корзину или нажмите. Можно несколько.</p><div class="land-disposal"><div id="problems" class="land-problems"></div><div id="problem-bin" class="land-bin" role="group" aria-label="Корзина выбранных проблем"><div class="bin-illustration" aria-hidden="true"><div class="bin-lid"><i></i></div><div class="bin-body"><i></i><i></i><i></i></div></div><span>Выбросить проблемы</span><div id="bin-items"></div></div></div></div>
       </div>
       <aside class="land-brief"><div class="land-brief-inner"><div class="land-top"><span><i class="j-live-dot"></i> Ваш бриф</span><span id="brief-count">0 / 4</span></div><div class="land-brief-art" aria-hidden="true"><div data-af-icon="spark"></div><i></i><i></i><i></i></div><h3>Ваш интерспец</h3><dl id="brief-summary"></dl><div id="brief-includes" class="brief-includes" aria-live="polite"></div><a id="telegram-cta" class="land-primary land-telegram" aria-disabled="true" target="_blank" rel="noopener noreferrer">Открыть Telegram <span data-af-icon="arrow"></span></a><p class="land-small" id="brief-status" aria-live="polite">Заполните все четыре пункта.</p></div></aside>
