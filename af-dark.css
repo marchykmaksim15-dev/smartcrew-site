@@ -321,3 +321,6 @@ body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size
 /* Full-bleed artwork must not introduce horizontal page scrolling. */
 body{overflow-x:clip}
 @media(min-width:851px){.hero-comet{top:-150px;height:calc(100% + 194px)}}
+
+/* Let the comet extend outside the viewport; dissolve the lower edge into the next section. */
+.hero-comet{mask-image:linear-gradient(to bottom,#000 0%,#000 88%,transparent 100%)}

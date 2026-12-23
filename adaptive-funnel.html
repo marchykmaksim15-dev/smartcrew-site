@@ -25,20 +25,20 @@
   <section class="land-section land-hero" id="start">
     <svg class="hero-comet" viewBox="0 0 2000 1000" preserveAspectRatio="none" aria-hidden="true">
       <defs>
-        <linearGradient id="comet-body" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#b2b0d7" stop-opacity=".025"/><stop offset=".37" stop-color="#82928b" stop-opacity=".075"/><stop offset=".76" stop-color="#526d52" stop-opacity=".15"/><stop offset="1" stop-color="#749564" stop-opacity=".21"/></linearGradient>
+        <linearGradient id="comet-body" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#b2b0d7" stop-opacity=".055"/><stop offset=".37" stop-color="#82928b" stop-opacity=".075"/><stop offset=".76" stop-color="#526d52" stop-opacity=".15"/><stop offset="1" stop-color="#749564" stop-opacity=".21"/></linearGradient>
         <radialGradient id="comet-light" cx=".81" cy=".49" r=".65"><stop offset="0" stop-color="#87bd6e" stop-opacity=".17"/><stop offset=".38" stop-color="#405e45" stop-opacity=".13"/><stop offset="1" stop-color="#8897be" stop-opacity="0"/></radialGradient>
         <linearGradient id="comet-trail" x1="0" x2="1"><stop offset="0" stop-color="#9f9bca" stop-opacity="0"/><stop offset=".35" stop-color="#9f9bca" stop-opacity=".08"/><stop offset=".83" stop-color="#92af80" stop-opacity=".18"/><stop offset="1" stop-color="#bedaa4" stop-opacity="0"/></linearGradient>
-        <clipPath id="comet-clip"><path d="M0 -155 C580 65 1360 190 1820 255 C1940 273 1980 357 1980 500 C1980 643 1940 727 1820 765 C1360 830 580 950 0 1155 Z"/></clipPath>
+        <clipPath id="comet-clip"><path d="M-500 -410 C140 -170 1130 100 1800 225 S2200 300 2470 340 L2470 660 C2200 700 2100 730 1800 775 C1130 900 140 1170 -500 1410 Z"/></clipPath>
         <filter id="comet-soft" x="-10%" y="-20%" width="120%" height="140%"><feGaussianBlur stdDeviation="13"/></filter>
       </defs>
       <g clip-path="url(#comet-clip)">
         <rect width="2000" height="1000" fill="url(#comet-body)"/>
         <rect width="2000" height="1000" fill="url(#comet-light)"/>
         <g fill="none" stroke="url(#comet-trail)" filter="url(#comet-soft)">
-          <path d="M-50 -40 Q940 305 1980 500" stroke-width="46"/>
-          <path d="M-150 1010 Q960 695 1980 500" stroke-width="48"/>
-          <path d="M-50 320 Q1150 445 1980 500" stroke-width="22"/>
-          <path d="M-50 740 Q1150 560 1980 500" stroke-width="24"/>
+          <path d="M-500 -210 Q940 305 2480 500" stroke-width="46"/>
+          <path d="M-500 1210 Q960 695 2480 500" stroke-width="48"/>
+          <path d="M-500 260 Q1150 445 2480 500" stroke-width="22"/>
+          <path d="M-500 800 Q1150 560 2480 500" stroke-width="24"/>
         </g>
       </g>
     </svg>
