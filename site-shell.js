@@ -26,6 +26,10 @@
                 <span>Опросные механики</span>
                 <small>Тесты, опросы, гивы и другие вовлекающие механики для прогрева под ключ.</small>
               </a>
+              <a class="mega-product is-adaptive" href="./adaptive-funnel.html">
+                <span>Adaptive Funnel</span>
+                <small>Адаптивные системы лидогенерации: спецпроект, ИИ, трафик и аналитика.</small>
+              </a>
               <a class="mega-mobile-contact" href="#contact">Контакты</a>
             </div>
 
