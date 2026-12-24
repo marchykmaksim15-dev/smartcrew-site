@@ -367,6 +367,12 @@ body{padding-bottom:78px}
 .land-interactive-float.is-celebrating .interactive-float-badge{animation:progress-found .55s ease-out}
 .interactive-float-popover{width:min(280px,calc(100vw - 32px));padding:16px 16px 14px;border:1px solid #53634d;border-radius:14px;background:#161b16;box-shadow:0 16px 40px #000a;color:var(--ink)}
 .interactive-float-popover p{margin:0;padding-right:28px;color:var(--ink);font-size:14px;line-height:1.45}
+.interactive-progress-alert{display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
+.interactive-progress-alert[hidden],.interactive-progress-icon[hidden],.interactive-reward[hidden],#interactive-progress-title[hidden]{display:none!important}
+.interactive-reward{display:grid;justify-items:center;gap:10px;padding-top:4px}
+.interactive-reward-circle{width:140px;height:140px;border-radius:50%;overflow:hidden;border:1px solid #53634d;background:#0e100f}
+.interactive-reward-circle video{display:block;width:100%;height:100%;object-fit:cover}
+.interactive-reward p{padding-right:0;text-align:center;color:var(--ink)}
 .interactive-float-close{position:absolute;top:8px;right:8px;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font:400 20px/1 sans-serif;cursor:pointer}
 .interactive-float-close:hover{border-color:var(--green);color:var(--green)}
 .land-estimate{border-bottom:1px solid var(--line)}

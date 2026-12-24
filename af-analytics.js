@@ -18,7 +18,21 @@
       progress.classList.toggle('is-complete',n===total);
       progress.classList.remove('is-celebrating');void progress.offsetWidth;progress.classList.add('is-celebrating');
     }
+    syncReward();
   }
+  function syncReward(){
+    const done=foundChallenges.size===challengeIds.size;
+    const icon=$('interactive-progress-icon'),alertIcon=$('interactive-progress-alert'),reward=$('interactive-reward'),intro=$('interactive-progress-title'),video=$('interactive-reward-video');
+    if(icon)icon.hidden=done;
+    if(alertIcon)alertIcon.hidden=!done;
+    if(reward)reward.hidden=!done;
+    if(intro)intro.hidden=done;
+    if(video){
+      if(done&&popoverOpen())video.play().catch(()=>{});
+      else video.pause();
+    }
+  }
+  function popoverOpen(){const node=$('interactive-progress-popover');return !!(node&&!node.hidden);}
   let activeStart=document.hidden?null:started,activeMs=0;
   document.addEventListener('visibilitychange',()=>{
     if(document.hidden&&activeStart!==null){activeMs+=performance.now()-activeStart;activeStart=null;}
@@ -98,6 +112,7 @@
     if(!popover||!toggle)return;
     popover.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
     progress?.classList.toggle('is-open',open);
+    syncReward();
   }
   toggle?.addEventListener('click',e=>{e.stopPropagation();setPopover(popover.hidden);event('Счётчик интерактивов',popover.hidden?'Закрыл пояснение':'Открыл пояснение','click');});
   closeBtn?.addEventListener('click',e=>{e.stopPropagation();setPopover(false);event('Счётчик интерактивов','Закрыл пояснение','click');});
