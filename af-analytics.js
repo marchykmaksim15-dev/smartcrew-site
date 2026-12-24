@@ -67,7 +67,7 @@
   document.addEventListener('click',e=>{
     const target=e.target instanceof Element?e.target.closest('button,a,label[for],input[type=file]'):null;
     if(!target)return;
-    if(target.matches('#hero-logo,#goals button,#hero-choices button,#calc-formats button,#industries button,#problems button,#bin-items button,[data-preselect],#quiz-demo .quiz-options button,#quiz-demo .quiz-tile,#quiz-demo .quiz-next,#chess-demo button,#faq-filters button,#faq-list .faq-question,#faq-list .faq-resolve,#faq-list .faq-clarify,#interactive-progress-toggle,#interactive-progress-close'))return;
+    if(target.matches('#hero-logo,#goals button,#hero-choices button,#calc-formats button,#industries button,#problems button,#bin-items button,[data-preselect],#quiz-demo .quiz-options button,#quiz-demo .quiz-tile,#quiz-demo .quiz-next,#chess-demo button,#interactive-progress-toggle,#interactive-progress-close'))return;
     if(target.closest('.ana-events'))return;
     if(target.matches('#logo-drop')){event('Логотип','Открыл выбор файла','logo');return;}
     if(target.id==='telegram-cta'){event('Калькулятор','Перешёл в Telegram','calc');return;}

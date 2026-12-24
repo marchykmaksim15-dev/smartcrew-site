@@ -66,21 +66,21 @@ async function showLogo(file){
  if(!['image/png','image/jpeg','image/webp','image/gif','image/svg+xml'].includes(file.type)||file.size>10*1024*1024){window.AFAnalytics?.record('Логотип','Неподдерживаемый формат или размер','logo');$('flow-explain').textContent='Выберите изображение PNG, JPG, WebP, GIF или SVG до 10 МБ.';return;}
  const url=URL.createObjectURL(file),test=new Image();test.src=url;
  try{await test.decode();}catch(e){window.AFAnalytics?.record('Логотип','Не удалось открыть изображение','logo');URL.revokeObjectURL(url);$('flow-explain').textContent='Не удалось открыть логотип. Попробуйте другое изображение.';return;}
- if(activeLogoUrl)URL.revokeObjectURL(activeLogoUrl);activeLogoUrl=url;logoPreview.src=url;logoPreview.hidden=false;logoPlaceholder.hidden=true;logoDrop.classList.add('has-logo');logoDrop.classList.toggle('has-photo',!['image/png','image/svg+xml'].includes(file.type));core.classList.add('has-logo');logoDrop.setAttribute('aria-label','Заменить ваш логотип');logoActive=true;window.AFAnalytics?.complete('logo');window.AFAnalytics?.record('Логотип','Добавил логотип в интерспец','logo');$('flow-project-title').textContent='Ваш интерспец';$('flow-explain').textContent=flowDefault();picked=null;outgoing.forEach(x=>x.setAttribute('aria-pressed','false'));layoutFlow();
+ if(activeLogoUrl)URL.revokeObjectURL(activeLogoUrl);activeLogoUrl=url;logoPreview.src=url;logoPreview.hidden=false;logoPlaceholder.hidden=true;logoDrop.classList.add('has-logo');logoDrop.classList.toggle('has-photo',!['image/png','image/svg+xml'].includes(file.type));core.classList.add('has-logo');logoDrop.setAttribute('aria-label','Заменить ваш логотип');logoActive=true;window.AFAnalytics?.complete('logo');window.AFAnalytics?.record('Логотип','Добавил логотип в интерспец','logo');$('flow-explain').textContent=flowDefault();picked=null;outgoing.forEach(x=>x.setAttribute('aria-pressed','false'));layoutFlow();
 }
 logoInput.addEventListener('change',()=>{showLogo(logoInput.files[0]);logoInput.value='';});
 for(const name of ['dragenter','dragover'])logoDrop.addEventListener(name,e=>{e.preventDefault();logoDrop.classList.add('dragover');if(e.dataTransfer)e.dataTransfer.dropEffect='copy';});
 logoDrop.addEventListener('dragleave',()=>logoDrop.classList.remove('dragover'));
 logoDrop.addEventListener('drop',e=>{e.preventDefault();logoDrop.classList.remove('dragover');showLogo(e.dataTransfer.files[0]);});
 const goalCopies={
- volume:{title:'Расширим воронку сверху',description:'Вовлекаем тех, кто пока не готов к покупке, и предлагаем им следующий шаг: от подписки до заявки.',base:'Прямой трафик',next:'Целевой бенчмарк',rows:[[['4','заявки',20],['2','запроса на звонок',10],['5','подписок на соцсети и рассылку',25]],[['12','заявок',60],['20','запросов на звонок',100],['20','подписок на соцсети и рассылку',100]]],result:'11 → 52',detail:'целевых действий · ориентир роста за счёт холодной аудитории на шагах подписки, звонка и заявки'},
- quality:{title:'Прогреем до заявки',description:'Выясняем потребность, показываем релевантные аргументы и только тогда просим контакт',base:'Прямая форма',next:'После интерактивного прогрева',rows:[[['20','всего заявок',100],['5','подтвердили интерес',25],['2','готовы к консультации',10]],[['20','всего заявок',100],['13','подтвердили интерес',65],['8','готовы к консультации',40]]],result:'25% → 65%',detail:'доля заявок с подтверждённым интересом · 25% на прямой форме → целевой бенчмарк до 65%'},
+ volume:{title:'Расширим воронку сверху',description:'Вовлекаем тех, кто пока не готов к покупке, и предлагаем им следующий шаг: от подписки до заявки.',base:'Прямой трафик',next:'Целевой бенчмарк',rows:[[['4','заявки',20],['2','запроса на звонок',10],['5','подписок на соцсети и рассылку',25]],[['12','заявок',60],['20','запросов на звонок',100],['20','подписок на соцсети и рассылку',100]]],result:'11 → 52',detail:'целевых действий'},
+ quality:{title:'Прогреем до заявки',description:'Выясняем потребность, показываем релевантные аргументы и только тогда просим контакт',base:'Прямая форма',next:'После интерактивного прогрева',rows:[[['20','всего заявок',100],['5','подтвердили интерес',25],['2','готовы к консультации',10]],[['20','всего заявок',100],['13','подтвердили интерес',65],['8','готовы к консультации',40]]],result:'25% → 65%',detail:'25% на прямой форме → целевой бенчмарк до 65%'},
  explore:{title:'Откроем новые каналы',description:'Интерспец помогает выйти на аудиторию там, где прямая реклама продукта не работает.',base:'Прямая реклама продукта',next:'Целевой бенчмарк каналов',rows:[[['◐','Контекстная реклама',58],['◐','Таргетированная реклама',44],['—','Тематические сообщества',0],['—','Контент и авторы',0]],[['✓','Контекстная реклама',100],['✓','Таргетированная реклама',100],['✓','Тематические сообщества',100],['✓','Контент и авторы',100]]],result:'2 → 4',detail:'каналов · ориентир выхода туда, где прямая реклама продукта не окупается'}
 };
 let goal='volume';
 function showComparison(){
  const g=goalCopies[goal],target=$('comparison');target.dataset.goal=goal;target.replaceChildren();
- const traffic=el('div','land-traffic');const heading=el('div','land-benchmark-head');heading.append(el('strong','','Бенчмарки, на которые ориентируемся'),el('p','land-benchmark-note','Целевые ориентиры по опыту наших запусков — финальные KPI рассчитываем и фиксируем под вашу нишу до старта.'));traffic.append(heading);
+ const traffic=el('div','land-traffic');const heading=el('div','land-benchmark-head');heading.append(el('strong','','Бенчмарки, на которые ориентируемся'),el('p','land-benchmark-note','Ориентиры по опыту наших запусков'));traffic.append(heading);
  const grid=el('div','land-compare-grid');
  [g.base,g.next].forEach((label,i)=>{const card=el('div','land-funnel '+(i?'adaptive':'standard')),n=el('div','land-numbers');card.append(el('h3','',label));g.rows[i].forEach(([num,text,pct])=>{const row=el('div');const bar=el('i');bar.style.setProperty('--pct',pct+'%');row.append(el('strong','',num),el('span','',text),bar);n.append(row);});card.append(n);grid.append(card);});
  const result=el('div','land-result');result.append(el('span','',g.result),el('p','',g.detail));
@@ -245,38 +245,4 @@ let briefWasComplete=false;function updateBrief(){
   $('brief-status').textContent=complete?'Бриф сохранен. Можно обсудить':'Можно сразу обсудить запуск в Telegram.';
 }
 updateBrief();
-const faqFilters=$('faq-filters'),faqList=$('faq-list'),faqResolved=new Set();
-function paintFaqProgress(){const node=$('faq-resolved-count');if(node)node.textContent=faqResolved.size+'/6';}
-function setFaqOpen(item,open){
-  const q=item.querySelector('.faq-question'),answer=item.querySelector('.faq-answer');
-  item.classList.toggle('is-open',open);q.setAttribute('aria-expanded',String(open));answer.hidden=!open;
-}
-faqFilters?.addEventListener('click',e=>{
-  const b=e.target.closest('[data-faq-filter]');if(!b)return;
-  const filter=b.dataset.faqFilter;
-  for(const other of faqFilters.children)other.setAttribute('aria-pressed',String(other===b));
-  for(const item of faqList.children)item.hidden=filter!=='all'&&item.dataset.faqRole!==filter;
-  window.AFAnalytics?.record('Разбор сомнений','Фильтр: '+b.textContent.trim(),'faq');
-});
-faqList?.addEventListener('click',e=>{
-  const question=e.target.closest('.faq-question');
-  if(question){
-    const item=question.closest('.faq-item'),open=question.getAttribute('aria-expanded')!=='true';
-    setFaqOpen(item,open);
-    window.AFAnalytics?.record('Разбор сомнений',(open?'Открыл: ':'Закрыл: ')+question.textContent.trim(),'faq');
-    return;
-  }
-  const resolve=e.target.closest('.faq-resolve');
-  if(resolve){
-    const item=resolve.closest('.faq-item'),id=item.dataset.faqId,title=item.querySelector('.faq-question span').textContent.trim();
-    if(!faqResolved.has(id)){faqResolved.add(id);item.classList.add('is-resolved');resolve.textContent='Закрыто';resolve.disabled=true;paintFaqProgress();window.AFAnalytics?.record('Разбор сомнений','Закрыл вопрос: '+title,'faq');}
-    return;
-  }
-  const clarify=e.target.closest('.faq-clarify');
-  if(clarify){
-    const title=clarify.closest('.faq-item').querySelector('.faq-question span').textContent.trim();
-    window.AFAnalytics?.record('Разбор сомнений','Уточнить: '+title,'faq');
-  }
-});
-paintFaqProgress();
 })();
