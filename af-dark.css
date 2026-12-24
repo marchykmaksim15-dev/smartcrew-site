@@ -336,3 +336,70 @@ body{overflow-x:clip}
 @media(max-width:360px){
  .hero-flow .flow-out .flow-node{padding-inline:3px;gap:3px}
 }
+
+/* Landing updates: floating counter, hero offer, FAQ, compact industries. */
+.land-hero h1{font-size:clamp(34px,3.7vw,62px);max-width:14.5em;line-height:1.02}
+.land-hero-copy>.hero-method-outcome{max-width:560px}
+.hero-offer-callout{display:inline-flex;align-items:flex-start;gap:10px;margin:18px 0 0;max-width:540px;padding:12px 16px;border:1px solid #4b6f40;border-radius:12px;background:#213b23;color:var(--green);font-size:clamp(14px,1.25vw,17px);font-weight:600;line-height:1.35}
+.hero-offer-callout::before{content:"";flex:none;width:8px;height:8px;margin-top:.45em;border-radius:50%;background:var(--green);box-shadow:0 0 10px #abff8466}
+.flow-facts h2{font-size:clamp(18px,1.6vw,24px)}
+.flow-facts-list{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
+.flow-facts-list li{border:1px solid #4b6f40;border-radius:999px;padding:7px 11px;background:#1c2a1d;color:var(--ink);font-size:clamp(11px,1vw,13px);line-height:1.25}
+.land-benchmark-head{display:grid;gap:8px;width:100%}
+.land-benchmark-head strong{font:600 clamp(18px,2vw,28px)/1.15 var(--serif);color:var(--ink);text-align:left;white-space:normal}
+.land-benchmark-note{margin:0;color:var(--muted);font-size:13px;line-height:1.45;max-width:62ch}
+.land-traffic{align-items:flex-start;flex-direction:column}
+.land-format-includes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.land-format-includes li{display:flex;align-items:flex-start;gap:9px;color:var(--muted);font-size:14px;line-height:1.35}
+.land-format-includes li::before{content:"✓";color:var(--green);font-weight:600;flex:none}
+.land-industries{display:flex;flex-wrap:wrap;gap:7px}
+.land-industries button,.land-industry-chip{min-height:0;border-radius:999px;padding:7px 11px;display:inline-flex;align-items:center;gap:6px;font-size:13px;text-align:left}
+.land-industries button span,.land-industry-chip span{font-size:13px;color:inherit}
+.land-industries button>.af-icon,.land-industry-chip>.af-icon{width:16px;height:16px;font-size:16px}
+.land-telegram{box-shadow:0 0 0 4px #abff8420}
+body{padding-bottom:78px}
+.j-logo img,.land-footer .footer-smartcrew-logo img{width:32px;max-width:32px;height:32px;object-fit:cover;object-position:left center}
+.j-brand-word,.footer-brand-word{font:700 15px/1 var(--serif);letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+.land-footer .footer-smartcrew-logo{display:flex;align-items:center;gap:10px}
+.land-interactive-float{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:50;display:grid;justify-items:end;gap:10px;pointer-events:none}
+.interactive-float-popover{position:absolute;right:0;bottom:calc(100% + 10px)}
+.interactive-float-badge,.interactive-float-popover{pointer-events:auto}
+.interactive-float-badge{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 14px;border:1px solid #53634d;border-radius:999px;background:#1a211b;color:var(--ink);box-shadow:0 10px 28px #0008;font:600 14px/1 inherit;cursor:pointer}
+.interactive-float-badge .interactive-progress-icon{display:inline-flex;font-size:16px;color:var(--green)}
+.interactive-float-badge strong{font-size:15px;font-variant-numeric:tabular-nums;color:var(--green)}
+.land-interactive-float.is-complete .interactive-float-badge{border-color:var(--green)}
+.land-interactive-float.is-celebrating .interactive-float-badge{animation:progress-found .55s ease-out}
+.interactive-float-popover{width:min(280px,calc(100vw - 32px));padding:16px 16px 14px;border:1px solid #53634d;border-radius:14px;background:#161b16;box-shadow:0 16px 40px #000a;color:var(--ink)}
+.interactive-float-popover strong{display:block;font-size:15px;line-height:1.3;padding-right:28px}
+.interactive-float-popover p{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.45}
+.interactive-float-close{position:absolute;top:8px;right:8px;width:28px;height:28px;display:grid;place-items:center;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font:400 20px/1 sans-serif;cursor:pointer}
+.interactive-float-close:hover{border-color:var(--green);color:var(--green)}
+.land-faq .land-section-head{align-items:end}
+.faq-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.faq-filters{display:flex;flex-wrap:wrap;gap:7px}
+.faq-filters button{border:1px solid var(--line);border-radius:999px;background:#191919;color:var(--ink);padding:8px 13px;font-size:13px}
+.faq-filters button[aria-pressed=true]{background:#263320;border-color:var(--green);color:var(--green)}
+.faq-progress{margin:0;color:var(--muted);font-size:14px}
+.faq-progress strong{color:var(--green);font-variant-numeric:tabular-nums}
+.faq-list{display:grid;gap:10px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#191919;overflow:hidden}
+.faq-item.is-resolved{border-color:#4b6f40}
+.faq-question{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border:0;background:transparent;color:var(--ink);text-align:left;font:600 17px/1.3 inherit}
+.faq-question i{flex:none;width:22px;height:22px;border:1px solid var(--line);border-radius:50%;position:relative}
+.faq-question i::before,.faq-question i::after{content:"";position:absolute;background:var(--green);left:50%;top:50%;transform:translate(-50%,-50%)}
+.faq-question i::before{width:10px;height:1.5px}
+.faq-question i::after{width:1.5px;height:10px;transition:transform .2s,opacity .2s}
+.faq-item.is-open .faq-question i::after{opacity:0;transform:translate(-50%,-50%) scaleY(0)}
+.faq-answer{padding:0 18px 16px;display:grid;gap:14px;animation:land-swap .38s cubic-bezier(.16,1,.3,1) both}
+.faq-answer[hidden]{display:none!important}
+.faq-answer p{margin:0;color:var(--muted);font-size:15px;line-height:1.5}
+.faq-answer strong{color:var(--ink)}
+.faq-actions{display:flex;flex-wrap:wrap;gap:8px}
+.faq-resolve,.faq-clarify{border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600}
+.faq-resolve{border:1px solid var(--green);background:#213b23;color:var(--green)}
+.faq-resolve:disabled{opacity:.7;cursor:default}
+.faq-clarify{border:1px solid var(--line);color:var(--ink)}
+.faq-clarify:hover,.faq-filters button:hover,.faq-question:hover{border-color:var(--green)}
+@media(max-width:850px){.land-hero h1{font-size:clamp(32px,7vw,52px);max-width:none}.hero-offer-callout{font-size:15px}.faq-question{font-size:16px;padding:14px}}
+@media(max-width:540px){.land-hero{gap:14px;padding-top:28px;padding-bottom:24px}.land-hero h1{font-size:clamp(28px,7.6vw,36px)}.land-hero-copy>.hero-method-outcome{font-size:15px;margin-top:12px}.hero-offer-callout{margin-top:12px;padding:10px 12px;font-size:14px}.land-hero .land-primary{margin-top:16px}.flow-facts-list li{font-size:12px;padding:6px 9px}.land-benchmark-note{font-size:12px}.faq-toolbar{align-items:flex-start;flex-direction:column}.interactive-float-badge{min-height:42px;padding:8px 12px}.land-industries button{font-size:12px}.hero-flow{padding-bottom:8px}.flow-plot{min-height:228px;padding-top:28px}.flow-facts{padding-right:86px}.j-brand-word{font-size:13px}.land-header .j-logo span{display:none}}
+@media(prefers-reduced-motion:reduce){.land-interactive-float.is-celebrating .interactive-float-badge{animation:none}.faq-question i::after{transition:none}}

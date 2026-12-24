@@ -11,7 +11,8 @@
     if(!challengeIds.has(id)||foundChallenges.has(id))return;
     foundChallenges.add(id);
     const n=foundChallenges.size,total=challengeIds.size;
-    $('interactive-progress-count').textContent=n+' / '+total;
+    const count=$('interactive-progress-count');if(count)count.textContent=n+'/'+total;
+    const toggle=$('interactive-progress-toggle');if(toggle)toggle.setAttribute('aria-label','Найдено интерактивов '+n+' из '+total);
     if(progress){
       [...progress.querySelectorAll('.interactive-progress-track i')].forEach((tick,i)=>tick.classList.toggle('is-found',i<n));
       progress.classList.toggle('is-complete',n===total);
@@ -66,15 +67,15 @@
   document.addEventListener('click',e=>{
     const target=e.target instanceof Element?e.target.closest('button,a,label[for],input[type=file]'):null;
     if(!target)return;
-    if(target.matches('#hero-logo,#goals button,#hero-choices button,#calc-formats button,#industries button,#problems button,#bin-items button,[data-preselect],#quiz-demo .quiz-options button,#quiz-demo .quiz-tile,#quiz-demo .quiz-next,#chess-demo button'))return;
+    if(target.matches('#hero-logo,#goals button,#hero-choices button,#calc-formats button,#industries button,#problems button,#bin-items button,[data-preselect],#quiz-demo .quiz-options button,#quiz-demo .quiz-tile,#quiz-demo .quiz-next,#chess-demo button,#faq-filters button,#faq-list .faq-question,#faq-list .faq-resolve,#faq-list .faq-clarify,#interactive-progress-toggle,#interactive-progress-close'))return;
     if(target.closest('.ana-events'))return;
     if(target.matches('#logo-drop')){event('Логотип','Открыл выбор файла','logo');return;}
-    if(target.id==='telegram-cta'){event('Калькулятор',target.getAttribute('aria-disabled')==='true'?'Нажал Telegram до заполнения брифа':'Перешёл в Telegram с готовым брифом','calc');return;}
+    if(target.id==='telegram-cta'){event('Калькулятор','Перешёл в Telegram','calc');return;}
     const label=(target.getAttribute('aria-label')||target.textContent||target.title||'Кнопка').replace(/\s+/g,' ').trim().slice(0,100);
     event(target.matches('a')?'Переход по ссылке':'Нажатие на кнопку',label,'click');
   },true);
   // Sections actually viewed, and scroll-depth milestones (not individual wheel ticks).
-  const sections={start:'Первый экран',approach:'Подход',mechanics:'Механики',analytics:'Аналитика',formats:'Форматы',cases:'Кейсы',estimate:'Калькулятор',contact:'Контакты'};
+  const sections={start:'Первый экран',approach:'Подход',mechanics:'Механики',analytics:'Аналитика',formats:'Форматы',cases:'Опыт',faq:'Разбор сомнений',estimate:'Калькулятор',contact:'Контакты'};
   if('IntersectionObserver' in window){
     const seen=new Set(),observer=new IntersectionObserver(entries=>{
       for(const entry of entries)if(entry.isIntersecting&&!seen.has(entry.target.id)){
@@ -92,5 +93,15 @@
       if(milestone){maxDepth=milestone;event('Прокрутка страницы','Глубина '+milestone+'%','view');}
     });
   },{passive:true});
+  const popover=$('interactive-progress-popover'),toggle=$('interactive-progress-toggle'),closeBtn=$('interactive-progress-close');
+  function setPopover(open){
+    if(!popover||!toggle)return;
+    popover.hidden=!open;toggle.setAttribute('aria-expanded',String(open));
+    progress?.classList.toggle('is-open',open);
+  }
+  toggle?.addEventListener('click',e=>{e.stopPropagation();setPopover(popover.hidden);event('Счётчик интерактивов',popover.hidden?'Закрыл пояснение':'Открыл пояснение','click');});
+  closeBtn?.addEventListener('click',e=>{e.stopPropagation();setPopover(false);event('Счётчик интерактивов','Закрыл пояснение','click');});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&popover&&!popover.hidden)setPopover(false);});
+  window.addEventListener('scroll',()=>{if(popover&&!popover.hidden)setPopover(false);},{passive:true});
   render();
 })();

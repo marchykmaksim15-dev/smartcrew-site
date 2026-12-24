@@ -2,9 +2,19 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="SCREW — интерспецы: интерактивные механики для привлечения клиентов.">
-  <meta name="robots" content="noindex,nofollow"><link rel="canonical" href="https://screw.team/adaptive-funnel">
-  <link rel="icon" href="./assets/favicon.ico"><title>SCREW — Интерспецы</title>
+  <meta name="description" content="Интерактивные воронки (интерспецы), которые превращают холодную аудиторию в заявки. От 125 000 ₽, 50% бюджета на рекламу, фиксация KPI до запуска.">
+  <link rel="canonical" href="https://screw.team/adaptive-funnel">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SCREW TEAM">
+  <meta property="og:url" content="https://screw.team/adaptive-funnel">
+  <meta property="og:title" content="SCREW TEAM — Интерактивные воронки (Интерспецы) для привлечения клиентов">
+  <meta property="og:description" content="Интерактивные воронки (интерспецы), которые превращают холодную аудиторию в заявки. От 125 000 ₽, 50% бюджета на рекламу, фиксация KPI до запуска.">
+  <meta property="og:image" content="https://screw.team/assets/og-smartcrew.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SCREW TEAM — Интерактивные воронки (Интерспецы) для привлечения клиентов">
+  <meta name="twitter:description" content="Интерактивные воронки (интерспецы), которые превращают холодную аудиторию в заявки. От 125 000 ₽, 50% бюджета на рекламу, фиксация KPI до запуска.">
+  <meta name="twitter:image" content="https://screw.team/assets/og-smartcrew.jpg">
+  <link rel="icon" href="./assets/favicon.ico"><title>SCREW TEAM — Интерактивные воронки (Интерспецы) для привлечения клиентов</title>
   <link rel="stylesheet" href="./af-journey.css"><link rel="stylesheet" href="./af-journey-motion.css">
   <link rel="stylesheet" href="./af-journey-game.css"><link rel="stylesheet" href="./af-journey-chess.css">
   <link rel="stylesheet" href="./af-landing.css"><link rel="stylesheet" href="./af-dark.css"><link rel="stylesheet" href="./af-analytics.css">
@@ -12,14 +22,21 @@
 </head>
 <body>
 <header class="land-header">
-  <a class="j-logo" href="./index.html" aria-label="SCREW — на главную"><img src="./assets/smartcrew-big.svg" alt="SCREW"><span>Adaptive leadgen</span></a>
-  <nav aria-label="Разделы"><a href="#approach">Подход</a><a href="#mechanics">Механики</a><a href="#analytics">Аналитика</a><a href="#formats">Форматы</a><a href="#cases">Кейсы</a></nav>
+  <a class="j-logo" href="./index.html" aria-label="SCREW TEAM — на главную"><img src="./assets/smartcrew-big.svg" alt=""><strong class="j-brand-word">SCREW TEAM</strong><span>Adaptive leadgen</span></a>
+  <nav aria-label="Разделы"><a href="#approach">Подход</a><a href="#mechanics">Механики</a><a href="#analytics">Аналитика</a><a href="#formats">Форматы</a><a href="#cases">Опыт</a></nav>
   <div class="land-header-actions"><button class="land-camera-button" type="button" id="camera-egg" aria-label="Скидка 97%" aria-haspopup="dialog"><span>Скидка 97%</span></button><a class="land-pill land-header-cta" href="#estimate">Рассчитать проект <span data-af-icon="arrow"></span></a></div>
 </header>
 <dialog id="camera-dialog" class="camera-dialog" aria-label="Видео-пасхалка"><div class="camera-frame"><video id="camera-video" src="./assets/adaptive-media/camera-easter-egg.mp4" preload="none" playsinline muted disablepictureinpicture></video><div class="camera-flash" aria-hidden="true"></div><button type="button" class="camera-close" id="camera-close" aria-label="Закрыть видео">×</button></div></dialog>
-<div class="land-interactive-progress" id="interactive-progress" role="status" aria-live="polite" aria-atomic="true">
-  <div class="interactive-progress-main"><span class="interactive-progress-icon" data-af-icon="spark"></span><span id="interactive-progress-label">Найдено интерактивов</span><strong id="interactive-progress-count">0 / 7</strong></div>
-  <div class="interactive-progress-track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="land-interactive-float" id="interactive-progress">
+  <div class="interactive-float-popover" id="interactive-progress-popover" role="dialog" aria-labelledby="interactive-progress-title" hidden>
+    <button type="button" class="interactive-float-close" id="interactive-progress-close" aria-label="Закрыть пояснение">×</button>
+    <strong id="interactive-progress-title">Страница собрана как интерспец</strong>
+    <p>Эта страница сама устроена как интерактивная воронка: здесь спрятано 7 механик, которые можно найти и пройти.</p>
+  </div>
+  <button type="button" class="interactive-float-badge" id="interactive-progress-toggle" aria-expanded="false" aria-controls="interactive-progress-popover" aria-label="Найдено интерактивов 0 из 7">
+    <span class="interactive-progress-icon" data-af-icon="spark"></span>
+    <strong id="interactive-progress-count">0/7</strong>
+  </button>
 </div>
 <main class="land-main">
   <section class="land-section land-hero" id="start">
@@ -43,8 +60,9 @@
       </g>
     </svg>
     <div class="land-hero-copy">
-      <h1>Делаем интерспецы, которые приводят <span class="hero-people-highlight">клиентов</span></h1>
-      <p class="hero-method-outcome">Это когда человек вовлекается в механику и в конце «приходит» к офферу в соответствии со своей степенью прогретости.</p>
+      <h1>Интерактивные воронки, которые превращают холодную аудиторию в заявки</h1>
+      <p class="hero-method-outcome">Человек вовлекается, отвечает на вопросы, а мы ведём его к подписке, консультации или заявке — в зависимости от того, насколько он готов купить. Мы называем это Интерспец.</p>
+      <p class="hero-offer-callout">50% бюджета идёт на рекламу, а KPI по лидам фиксируется до запуска.</p>
       <a class="land-primary" href="#approach">Посмотреть, как это работает <span>↓</span></a>
     </div>
     <div class="land-hero-visual hero-flow" id="hero-flow" aria-label="Путь аудитории через интерспец">
@@ -62,9 +80,14 @@
         </div>
       </div>
       <div class="flow-method">
-        <div class="flow-expertise">
-          <h2>Почему у нас получается?</h2>
-          <p>Уже <strong>7 лет</strong> используем опросы и игровые механики в перформанс-маркетинге. А с <strong>ИИ</strong> вышли на новый уровень: глубже анализируем поведение аудитории и быстрее адаптируем механику.</p>
+        <div class="flow-expertise flow-facts">
+          <h2>Коротко об условиях и опыте</h2>
+          <ul class="flow-facts-list">
+            <li>От 125 000 ₽</li>
+            <li>50% бюджета на рекламу</li>
+            <li>фиксируем KPI до запуска</li>
+            <li>7 лет и 7 млн прохождений</li>
+          </ul>
         </div>
         <p class="flow-explain" id="flow-explain" aria-live="polite"></p>
       </div>
@@ -132,8 +155,8 @@
   <section class="land-section" id="formats">
     <div class="land-section-head"><h2>Как можем запустить интерспец</h2></div>
     <div class="land-formats">
-      <article class="land-format"><div class="land-format-visual external" aria-label="Реклама ведёт на отдельный интерспец, затем к продукту"><div class="land-source"><i data-af-icon="arrow"></i><span>Реклама</span></div><span class="land-connector">→</span><div class="land-browser"><div class="browser-dots">● ● ●</div><div class="browser-window"><span class="browser-orb" data-af-icon="spark"></span><strong>Интерспец</strong><small>Отдельный сайт</small></div></div><span class="land-connector">→</span><div class="land-source"><i data-af-icon="target"></i><span>Продукт</span></div></div><div class="land-format-copy"><h3>Отдельный интерспец</h3><p>Придумываем механику, запускаем отдельный сайт и сами приводим на него аудиторию.</p><div class="land-tags"><span>Новый источник лидов</span><span>Тест гипотез</span></div><a href="#estimate" data-preselect="external" class="land-link">Выбрать формат <span data-af-icon="arrow"></span></a></div></article>
-      <article class="land-format"><div class="land-format-visual embedded" aria-label="Посетитель текущего сайта проходит встроенный интерактив"><div class="land-source"><i data-af-icon="arrow"></i><span>Трафик</span></div><span class="land-connector">→</span><div class="land-browser wide"><div class="browser-dots">● ● ●</div><div class="browser-window"><div class="browser-layout"><span></span><span></span><span></span></div><div class="browser-widget"><span data-af-icon="spark"></span> Интерактив <span>→</span></div><small>Ваш сайт</small></div></div><span class="land-connector">→</span><div class="land-source"><i data-af-icon="plus"></i><span>Лиды</span></div></div><div class="land-format-copy"><h3>Интерспец на вашем сайте</h3><p>Встраиваем механику в ваш сайт, чтобы получать больше лидов из уже оплаченного трафика.</p><div class="land-tags"><span>Текущий трафик</span><span>Дополнительные лиды</span></div><a href="#estimate" data-preselect="embedded" class="land-link">Выбрать формат <span data-af-icon="arrow"></span></a></div></article>
+      <article class="land-format"><div class="land-format-visual external" aria-label="Реклама ведёт на отдельный интерспец, затем к продукту"><div class="land-source"><i data-af-icon="arrow"></i><span>Реклама</span></div><span class="land-connector">→</span><div class="land-browser"><div class="browser-dots">● ● ●</div><div class="browser-window"><span class="browser-orb" data-af-icon="spark"></span><strong>Интерспец</strong><small>Отдельный сайт</small></div></div><span class="land-connector">→</span><div class="land-source"><i data-af-icon="target"></i><span>Продукт</span></div></div><div class="land-format-copy"><h3>Отдельный интерспец</h3><p>Придумываем механику, запускаем отдельный сайт и сами приводим на него аудиторию.</p><div class="land-tags"><span>Новый источник лидов</span><span>Тест гипотез</span></div><ul class="land-format-includes"><li>Разработка концепции и механики</li><li>Создание отдельной посадочной страницы</li><li>Тестирование гипотез</li><li>Сквозная аналитика</li><li>50% бюджета на рекламный трафик</li><li>Фиксация объёма лидов (KPI) до запуска</li></ul><a href="#estimate" data-preselect="external" class="land-link">Выбрать формат <span data-af-icon="arrow"></span></a></div></article>
+      <article class="land-format"><div class="land-format-visual embedded" aria-label="Посетитель текущего сайта проходит встроенный интерактив"><div class="land-source"><i data-af-icon="arrow"></i><span>Трафик</span></div><span class="land-connector">→</span><div class="land-browser wide"><div class="browser-dots">● ● ●</div><div class="browser-window"><div class="browser-layout"><span></span><span></span><span></span></div><div class="browser-widget"><span data-af-icon="spark"></span> Интерактив <span>→</span></div><small>Ваш сайт</small></div></div><span class="land-connector">→</span><div class="land-source"><i data-af-icon="plus"></i><span>Лиды</span></div></div><div class="land-format-copy"><h3>Интерспец на вашем сайте</h3><p>Встраиваем механику в ваш сайт, чтобы получать больше лидов из уже оплаченного трафика.</p><div class="land-tags"><span>Текущий трафик</span><span>Дополнительные лиды</span></div><ul class="land-format-includes"><li>Разработка концепции и механики</li><li>Интеграция в ваш текущий сайт</li><li>Сквозная аналитика</li><li>Оценка прироста конверсии на вашем трафике без дополнительного рекламного бюджета</li></ul><a href="#estimate" data-preselect="embedded" class="land-link">Выбрать формат <span data-af-icon="arrow"></span></a></div></article>
     </div>
   </section>
   <section class="land-section land-cases" id="cases">
@@ -141,7 +164,7 @@
     <div class="case-metrics case-metrics-total"><div><strong>7 млн</strong><span>прохождений наших механик</span></div><div><strong>130 тыс.+</strong><span>целевых действий</span></div><div><strong>40 тыс.+</strong><span>репостов и упоминаний</span></div></div>
     <div class="case-client-proof">
       <h3>Нам доверяют</h3>
-      <div class="case-client-logos" aria-label="Клиенты Smart Crew">
+      <div class="case-client-logos" aria-label="Клиенты SCREW TEAM">
         <div class="case-client-logo"><img loading="lazy" decoding="async" src="assets/client-kata.svg" alt="Kata Academy"></div>
         <div class="case-client-logo"><img loading="lazy" decoding="async" src="assets/client-fonbet.png" alt="Fonbet"></div>
         <div class="case-client-logo"><img loading="lazy" decoding="async" src="assets/client-nadpo.png" alt="НАДПО"></div>
@@ -154,6 +177,62 @@
       </div>
     </div>
   </section>
+  <section class="land-section land-faq" id="faq">
+    <div class="land-section-head"><h2>Разбор сомнений</h2><p>Отфильтруйте вопросы по роли, откройте ответ и отметьте, что уже закрыто.</p></div>
+    <div class="faq-toolbar">
+      <div class="faq-filters" id="faq-filters" role="tablist" aria-label="Фильтр вопросов">
+        <button type="button" data-faq-filter="all" aria-pressed="true">Все вопросы</button>
+        <button type="button" data-faq-filter="owner" aria-pressed="false">Для собственника</button>
+        <button type="button" data-faq-filter="marketer" aria-pressed="false">Для маркетолога</button>
+        <button type="button" data-faq-filter="tech" aria-pressed="false">Технические</button>
+      </div>
+      <p class="faq-progress" aria-live="polite">Закрыто вопросов: <strong id="faq-resolved-count">0/6</strong></p>
+    </div>
+    <div class="faq-list" id="faq-list">
+      <article class="faq-item" data-faq-role="marketer" data-faq-id="launch-time">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-launch-time"><span>Сколько времени занимает запуск?</span><i aria-hidden="true"></i></button>
+        <div class="faq-answer" id="faq-answer-launch-time" hidden>
+          <p>От брифа до первых лидов — обычно <strong>2–3 недели</strong>. Неделя на аудит, концепцию и сценарий, 1–2 недели на дизайн, разработку и подключение аналитики, дальше запуск трафика и докрутка по живым данным.</p>
+          <div class="faq-actions"><button type="button" class="faq-resolve">Понятно</button><a class="faq-clarify" href="https://t.me/ilya_tseluiko?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%20%D0%BC%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%3A%20%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D0%B8%20%D0%B7%D0%B0%D0%BD%D0%B8%D0%BC%D0%B0%D0%B5%D1%82%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA%3F" target="_blank" rel="noopener noreferrer">Уточнить под мой проект →</a></div>
+        </div>
+      </article>
+      <article class="faq-item" data-faq-role="owner" data-faq-id="kpi">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-kpi"><span>Как вы фиксируете KPI и что, если план не выполнен?</span><i aria-hidden="true"></i></button>
+        <div class="faq-answer" id="faq-answer-kpi" hidden>
+          <p>До старта мы смотрим вашу текущую стоимость лида и экономику, согласуем целевое количество и качество заявок и закрепляем это в договоре. Если механика недобирает — докручиваем сценарий, офферы и трафик за свой счёт в рамках проекта, пока не выйдем на согласованный результат.</p>
+          <div class="faq-actions"><button type="button" class="faq-resolve">Понятно</button><a class="faq-clarify" href="https://t.me/ilya_tseluiko?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%20%D0%BC%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%3A%20%D0%9A%D0%B0%D0%BA%20%D0%B2%D1%8B%20%D1%84%D0%B8%D0%BA%D1%81%D0%B8%D1%80%D1%83%D0%B5%D1%82%D0%B5%20KPI%20%D0%B8%20%D1%87%D1%82%D0%BE%2C%20%D0%B5%D1%81%D0%BB%D0%B8%20%D0%BF%D0%BB%D0%B0%D0%BD%20%D0%BD%D0%B5%20%D0%B2%D1%8B%D0%BF%D0%BE%D0%BB%D0%BD%D0%B5%D0%BD%3F" target="_blank" rel="noopener noreferrer">Уточнить под мой проект →</a></div>
+        </div>
+      </article>
+      <article class="faq-item" data-faq-role="owner" data-faq-id="budget">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-budget"><span>Как распределяется бюджет? Что значит «50% на рекламу»?</span><i aria-hidden="true"></i></button>
+        <div class="faq-answer" id="faq-answer-budget" hidden>
+          <p>В формате отдельного интерспеца ровно половина суммы идёт напрямую в рекламный бюджет на привлечение аудитории, а вторая половина покрывает концепцию, разработку, аналитику и оптимизацию. Во встроенном формате рекламный бюджет не требуется — работаем с вашим текущим трафиком.</p>
+          <div class="faq-actions"><button type="button" class="faq-resolve">Понятно</button><a class="faq-clarify" href="https://t.me/ilya_tseluiko?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%20%D0%BC%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%3A%20%D0%9A%D0%B0%D0%BA%20%D1%80%D0%B0%D1%81%D0%BF%D1%80%D0%B5%D0%B4%D0%B5%D0%BB%D1%8F%D0%B5%D1%82%D1%81%D1%8F%20%D0%B1%D1%8E%D0%B4%D0%B6%D0%B5%D1%82%3F%20%D0%A7%D1%82%D0%BE%20%D0%B7%D0%BD%D0%B0%D1%87%D0%B8%D1%82%20%C2%AB50%25%20%D0%BD%D0%B0%20%D1%80%D0%B5%D0%BA%D0%BB%D0%B0%D0%BC%D1%83%C2%BB%3F" target="_blank" rel="noopener noreferrer">Уточнить под мой проект →</a></div>
+        </div>
+      </article>
+      <article class="faq-item" data-faq-role="tech" data-faq-id="embed">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-embed"><span>Можно ли встроить интерспец в наш сайт на Tilda, Bitrix или самописе?</span><i aria-hidden="true"></i></button>
+        <div class="faq-answer" id="faq-answer-embed" hidden>
+          <p>Да. Встраиваем механику как лёгкий виджет, отдельный блок или поддомен — подходит для Tilda, Bitrix, Webflow и кастомных сайтов без переделки вашей основной платформы.</p>
+          <div class="faq-actions"><button type="button" class="faq-resolve">Понятно</button><a class="faq-clarify" href="https://t.me/ilya_tseluiko?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%20%D0%BC%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%3A%20%D0%9C%D0%BE%D0%B6%D0%BD%D0%BE%20%D0%BB%D0%B8%20%D0%B2%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D1%8C%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%81%D0%BF%D0%B5%D1%86%20%D0%B2%20%D0%BD%D0%B0%D1%88%20%D1%81%D0%B0%D0%B9%D1%82%20%D0%BD%D0%B0%20Tilda%2C%20Bitrix%20%D0%B8%D0%BB%D0%B8%20%D1%81%D0%B0%D0%BC%D0%BE%D0%BF%D0%B8%D1%81%D0%B5%3F" target="_blank" rel="noopener noreferrer">Уточнить под мой проект →</a></div>
+        </div>
+      </article>
+      <article class="faq-item" data-faq-role="tech" data-faq-id="crm">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-crm"><span>Как заявки попадают в нашу CRM и отдел продаж?</span><i aria-hidden="true"></i></button>
+        <div class="faq-answer" id="faq-answer-crm" hidden>
+          <p>Подключаем передачу лидов напрямую в amoCRM, Bitrix24, Telegram или через webhook. Причём передаём не просто контакт, а все ответы и поведение человека внутри механики — менеджер сразу видит, что именно ему предложить.</p>
+          <div class="faq-actions"><button type="button" class="faq-resolve">Понятно</button><a class="faq-clarify" href="https://t.me/ilya_tseluiko?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%20%D0%BC%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%3A%20%D0%9A%D0%B0%D0%BA%20%D0%B7%D0%B0%D1%8F%D0%B2%D0%BA%D0%B8%20%D0%BF%D0%BE%D0%BF%D0%B0%D0%B4%D0%B0%D1%8E%D1%82%20%D0%B2%20%D0%BD%D0%B0%D1%88%D1%83%20CRM%20%D0%B8%20%D0%BE%D1%82%D0%B4%D0%B5%D0%BB%20%D0%BF%D1%80%D0%BE%D0%B4%D0%B0%D0%B6%3F" target="_blank" rel="noopener noreferrer">Уточнить под мой проект →</a></div>
+        </div>
+      </article>
+      <article class="faq-item" data-faq-role="owner" data-faq-id="ownership">
+        <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-answer-ownership"><span>Кому принадлежат сайт, механика и собранные данные?</span><i aria-hidden="true"></i></button>
+        <div class="faq-answer" id="faq-answer-ownership" hidden>
+          <p>Все лиды, данные аналитики и результаты тестов принадлежат вам. Работаем официально по договору с закрывающими документами.</p>
+          <div class="faq-actions"><button type="button" class="faq-resolve">Понятно</button><a class="faq-clarify" href="https://t.me/ilya_tseluiko?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%20%D0%BC%D0%BE%D0%B9%20%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%3A%20%D0%9A%D0%BE%D0%BC%D1%83%20%D0%BF%D1%80%D0%B8%D0%BD%D0%B0%D0%B4%D0%BB%D0%B5%D0%B6%D0%B0%D1%82%20%D1%81%D0%B0%D0%B9%D1%82%2C%20%D0%BC%D0%B5%D1%85%D0%B0%D0%BD%D0%B8%D0%BA%D0%B0%20%D0%B8%20%D1%81%D0%BE%D0%B1%D1%80%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%20%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5%3F" target="_blank" rel="noopener noreferrer">Уточнить под мой проект →</a></div>
+        </div>
+      </article>
+    </div>
+  </section>
   <section class="land-section land-estimate" id="estimate">
     <div class="land-section-head"><h2>Делаем интерспец для вас?</h2></div>
     <div class="land-calculator">
@@ -163,15 +242,16 @@
         <div class="land-calc-step"><div class="land-step-title"><span>3</span><h3>Какой бюджет планируете?</h3></div><p id="budget-note" class="land-small budget-note-top">50% бюджета — на маркетинг. По вашей текущей стоимости лида согласуем количество лидов и зафиксируем KPI до запуска.</p><div class="land-budget"><div class="land-scale-art" id="scale-art" aria-hidden="true"></div><div class="land-budget-top"><output id="budget-value" for="budget">250 000 ₽</output><span id="budget-scale">Тест</span></div><input id="budget" type="range" min="0" max="4" step="1" value="0" aria-label="Планируемый бюджет"><div class="land-budget-labels"><span id="budget-min">250 тыс.</span><span id="budget-max">2 млн+</span></div><div id="budget-deliverables" class="budget-deliverables"></div></div></div>
         <div class="land-calc-step"><div class="land-step-title"><span>4</span><h3>От каких проблем хотите избавиться?</h3></div><p class="land-small">Перетащите их в корзину или нажмите. Можно несколько.</p><div class="land-disposal"><div id="problems" class="land-problems"></div><div id="problem-bin" class="land-bin" role="group" aria-label="Корзина выбранных проблем"><div class="bin-illustration" aria-hidden="true"><div class="bin-lid"><i></i></div><div class="bin-body"><i></i><i></i><i></i></div></div><span>Выбросить проблемы</span><div id="bin-items"></div></div></div></div>
       </div>
-      <aside class="land-brief"><div class="land-brief-inner"><div class="land-top"><span><i class="j-live-dot"></i> Ваш бриф</span><span id="brief-count">0 / 4</span></div><div class="land-brief-art" aria-hidden="true"><div data-af-icon="spark"></div><i></i><i></i><i></i></div><h3>Ваш интерспец</h3><dl id="brief-summary"></dl><div id="brief-includes" class="brief-includes" aria-live="polite"></div><a id="telegram-cta" class="land-primary land-telegram" aria-disabled="true" target="_blank" rel="noopener noreferrer">Открыть Telegram <span data-af-icon="arrow"></span></a><p class="land-small" id="brief-status" aria-live="polite">Заполните все четыре пункта.</p></div></aside>
+      <aside class="land-brief"><div class="land-brief-inner"><div class="land-top"><span><i class="j-live-dot"></i> Ваш бриф</span><span id="brief-count">0 / 4</span></div><div class="land-brief-art" aria-hidden="true"><div data-af-icon="spark"></div><i></i><i></i><i></i></div><h3>Ваш интерспец</h3><dl id="brief-summary"></dl><a id="telegram-cta" class="land-primary land-telegram" href="https://t.me/ilya_tseluiko?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%81%D0%BF%D0%B5%D1%86%D0%B0." target="_blank" rel="noopener noreferrer">Открыть Telegram <span data-af-icon="arrow"></span></a><p class="land-small" id="brief-status" aria-live="polite">Можно сразу обсудить запуск в Telegram.</p></div></aside>
     </div>
   </section>
 </main>
-<footer class="land-footer shared-footer" id="contact" aria-label="Контакты Smart Crew">
+<footer class="land-footer shared-footer" id="contact" aria-label="Контакты SCREW TEAM">
       <div class="footer-inner">
         <div class="footer-brand">
-          <a class="hub-brand footer-smartcrew-logo" href="./" aria-label="Smart Crew">
-            <img src="./assets/smartcrew-big.svg" alt="Smart Crew" />
+          <a class="hub-brand footer-smartcrew-logo" href="./" aria-label="SCREW TEAM">
+            <img src="./assets/smartcrew-big.svg" alt="SCREW TEAM" />
+            <strong class="footer-brand-word">SCREW TEAM</strong>
           </a>
           <p>Мы про <strong>уместный и понятный посыл для пользователя, аналитику и качественные лиды</strong></p>
         </div>
