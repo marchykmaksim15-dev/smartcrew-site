@@ -66,21 +66,21 @@ async function showLogo(file){
  if(!['image/png','image/jpeg','image/webp','image/gif','image/svg+xml'].includes(file.type)||file.size>10*1024*1024){window.AFAnalytics?.record('Логотип','Неподдерживаемый формат или размер','logo');$('flow-explain').textContent='Выберите изображение PNG, JPG, WebP, GIF или SVG до 10 МБ.';return;}
  const url=URL.createObjectURL(file),test=new Image();test.src=url;
  try{await test.decode();}catch(e){window.AFAnalytics?.record('Логотип','Не удалось открыть изображение','logo');URL.revokeObjectURL(url);$('flow-explain').textContent='Не удалось открыть логотип. Попробуйте другое изображение.';return;}
- if(activeLogoUrl)URL.revokeObjectURL(activeLogoUrl);activeLogoUrl=url;logoPreview.src=url;logoPreview.hidden=false;logoPlaceholder.hidden=true;logoDrop.classList.add('has-logo');logoDrop.classList.toggle('has-photo',!['image/png','image/svg+xml'].includes(file.type));core.classList.add('has-logo');logoDrop.setAttribute('aria-label','Заменить ваш логотип');logoActive=true;window.AFAnalytics?.complete('logo');window.AFAnalytics?.record('Логотип','Добавил логотип в интерспец','logo');$('flow-project-title').textContent='Ваш интерспец';$('flow-explain').textContent=flowDefault();picked=null;outgoing.forEach(x=>x.setAttribute('aria-pressed','false'));layoutFlow();
+ if(activeLogoUrl)URL.revokeObjectURL(activeLogoUrl);activeLogoUrl=url;logoPreview.src=url;logoPreview.hidden=false;logoPlaceholder.hidden=true;logoDrop.classList.add('has-logo');logoDrop.classList.toggle('has-photo',!['image/png','image/svg+xml'].includes(file.type));core.classList.add('has-logo');logoDrop.setAttribute('aria-label','Заменить ваш логотип');logoActive=true;window.AFAnalytics?.complete('logo');window.AFAnalytics?.record('Логотип','Добавил логотип в интерспец','logo');$('flow-explain').textContent=flowDefault();picked=null;outgoing.forEach(x=>x.setAttribute('aria-pressed','false'));layoutFlow();
 }
 logoInput.addEventListener('change',()=>{showLogo(logoInput.files[0]);logoInput.value='';});
 for(const name of ['dragenter','dragover'])logoDrop.addEventListener(name,e=>{e.preventDefault();logoDrop.classList.add('dragover');if(e.dataTransfer)e.dataTransfer.dropEffect='copy';});
 logoDrop.addEventListener('dragleave',()=>logoDrop.classList.remove('dragover'));
 logoDrop.addEventListener('drop',e=>{e.preventDefault();logoDrop.classList.remove('dragover');showLogo(e.dataTransfer.files[0]);});
 const goalCopies={
- volume:{title:'Расширим воронку сверху',description:'Вовлекаем тех, кто пока не готов к покупке, и предлагаем им следующий шаг: от подписки до заявки.',base:'Сайт заказчика',next:'С интерспецом',context:'Одна и та же выборка',rows:[[['4','заявки',20],['2','запроса на звонок',10],['5','подписок на соцсети и рассылку',25]],[['12','заявок',60],['20','запросов на звонок',100],['20','подписок на соцсети и рассылку',100]]],result:'11 → 52',detail:'целевых действия · сценарная оценка'},
- quality:{title:'Прогреем до заявки',description:'Выясняем потребность, показываем релевантные аргументы и только тогда просим контакт',base:'Прямая форма',next:'Прогрев в интерактиве',context:'Одна и та же выборка',rows:[[['20','всего заявок',100],['5','подтвердили интерес',25],['2','готовы к консультации',10]],[['20','всего заявок',100],['13','подтвердили интерес',65],['8','готовы к консультации',40]]],result:'25% → 65%',detail:'доля заявок с подтверждённым интересом · сценарная оценка'},
- explore:{title:'Откроем новые каналы',description:'Интерспец помогает выйти на аудиторию там, где прямая реклама продукта не работает.',base:'Прямая реклама',next:'С интерспецом',context:'Одни и те же каналы',rows:[[['◐','Контекстная реклама',58],['◐','Таргетированная реклама',44],['—','Тематические сообщества',0],['—','Контент и авторы',0]],[['✓','Контекстная реклама',100],['✓','Таргетированная реклама',100],['✓','Тематические сообщества',100],['✓','Контент и авторы',100]]],result:'2 → 4',detail:'потенциальных канала для тестирования · условная иллюстрация'}
+ volume:{title:'Расширим воронку сверху',description:'Вовлекаем тех, кто пока не готов к покупке, и предлагаем им следующий шаг: от подписки до заявки.',base:'Прямой трафик',next:'Целевой бенчмарк',rows:[[['4','заявки',20],['2','запроса на звонок',10],['5','подписок на соцсети и рассылку',25]],[['12','заявок',60],['20','запросов на звонок',100],['20','подписок на соцсети и рассылку',100]]],result:'11 → 52',detail:'целевых действий'},
+ quality:{title:'Прогреем до заявки',description:'Выясняем потребность, показываем релевантные аргументы и только тогда просим контакт',base:'Прямая форма',next:'После интерактивного прогрева',rows:[[['20','всего заявок',100],['5','подтвердили интерес',25],['2','готовы к консультации',10]],[['20','всего заявок',100],['13','подтвердили интерес',65],['8','готовы к консультации',40]]],result:'25% → 65%',detail:'25% на прямой форме → целевой бенчмарк до 65%'},
+ explore:{title:'Откроем новые каналы',description:'Интерспец помогает выйти на аудиторию там, где прямая реклама продукта не работает.',base:'Прямая реклама продукта',next:'Целевой бенчмарк каналов',rows:[[['◐','Контекстная реклама',58],['◐','Таргетированная реклама',44],['—','Тематические сообщества',0],['—','Контент и авторы',0]],[['✓','Контекстная реклама',100],['✓','Таргетированная реклама',100],['✓','Тематические сообщества',100],['✓','Контент и авторы',100]]],result:'2 → 4',detail:'каналов · ориентир выхода туда, где прямая реклама продукта не окупается'}
 };
 let goal='volume';
 function showComparison(){
  const g=goalCopies[goal],target=$('comparison');target.dataset.goal=goal;target.replaceChildren();
- const traffic=el('div','land-traffic');traffic.append(el('strong','',g.context));
+ const traffic=el('div','land-traffic');const heading=el('div','land-benchmark-head');heading.append(el('strong','','Бенчмарки, на которые ориентируемся'),el('p','land-benchmark-note','Ориентиры по опыту наших запусков'));traffic.append(heading);
  const grid=el('div','land-compare-grid');
  [g.base,g.next].forEach((label,i)=>{const card=el('div','land-funnel '+(i?'adaptive':'standard')),n=el('div','land-numbers');card.append(el('h3','',label));g.rows[i].forEach(([num,text,pct])=>{const row=el('div');const bar=el('i');bar.style.setProperty('--pct',pct+'%');row.append(el('strong','',num),el('span','',text),bar);n.append(row);});card.append(n);grid.append(card);});
  const result=el('div','land-result');result.append(el('span','',g.result),el('p','',g.detail));
@@ -154,13 +154,13 @@ function gift(){
  target.append(grid,reveal);
 }
 $('gift-reset').addEventListener('click',gift);gift();
-const formats={external:'Отдельный интерспец',embedded:'Встраивание в сайт'};
+const formats={external:'Отдельный',embedded:'На вашем сайте'};
 const budgetOptions={external:[[250000,'Тест',12,1,'Базовая'],[500000,'Расширенный тест',25,2,'По сегментам'],[1000000,'Масштабирование',39,3,'По сценариям'],[1500000,'Несколько сценариев',53,4,'По каналам и когортам'],[2000000,'Большой проект',66,5,'Углублённая']],embedded:[[125000,'Тест',12,1,'Базовая'],[225000,'Расширенный тест',25,2,'По сегментам'],[325000,'Оптимизация',39,3,'По сценариям'],[425000,'Несколько сценариев',53,4,'По сегментам и когортам'],[525000,'Углублённый проект',66,5,'Углублённая']]};
 const activeBudgets=()=>budgetOptions[state.format||'external'];
-const industries=[['cap','Образование',1],['card','Финтех',1.12],['cart','E-commerce',1.04],['laptop','IT / SaaS',1.08],['tools','Услуги',1],['house','Недвижимость',1.10],['leaf','Lifestyle',1.04],['spark','Другое',1.03]];
+const industries=[['cap','Образование'],['card','Финтех'],['cart','E-commerce'],['laptop','IT / SaaS'],['tools','Услуги'],['house','Недвижимость'],['leaf','Lifestyle'],['spark','Другое']];
 const money=n=>new Intl.NumberFormat('ru-RU').format(n)+' ₽';
-function estimate(i){const [base,scale,count,tests,depth]=activeBudgets()[i],embedded=state.format==='embedded',factor=industries.find(x=>x[1]===state.industry)?.[2]||1;
- const price=Math.min(embedded?525000:Infinity,Math.round(base*factor/5000)*5000);
+function estimate(i){const [base,scale,count,tests,depth]=activeBudgets()[i],embedded=state.format==='embedded';
+ const price=Math.min(embedded?525000:Infinity,Math.round(base/5000)*5000);
  return {price,amount:money(price)+(!embedded&&i===4?'+':''),scale,count,tests,depth};}
 function testLabel(n){return n+' '+(n===1?'тестовая гипотеза':n<5?'тестовые гипотезы':'тестовых гипотез');}
 const problems=['Мало лидов','Низкое качество лидов','Высокая стоимость заявки','Низкая конверсия сайта','Аудитория не прогрета','Нужен новый канал'];
@@ -182,7 +182,7 @@ function paintBudget(confirm=false){
 }
 slider.addEventListener('input',()=>paintBudget(true));slider.addEventListener('change',()=>paintBudget(true));slider.addEventListener('pointerup',()=>paintBudget(true));slider.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End',' ','Enter'].includes(e.key))paintBudget(true);});paintBudget();
 for(const [icon,label] of industries){
-  const b=button('','');b.append(iconNode(icon),el('div','',label));b.setAttribute('aria-pressed','false');
+  const b=button('land-industry-chip','');b.append(iconNode(icon),el('span','',label));b.setAttribute('aria-pressed','false');
   b.addEventListener('click',()=>{state.industry=label;window.AFAnalytics?.record('Калькулятор · сфера',label,'calc');for(const other of $('industries').children)other.setAttribute('aria-pressed',String(other===b));paintBudget();updateBrief();});$('industries').append(b);
 }
 const problemButtons=new Map();
@@ -237,17 +237,12 @@ let briefWasComplete=false;function updateBrief(){
   const values=[['Формат',state.format?formats[state.format]:null],['Сфера',state.industry],['Бюджет',state.budget!==null?estimate(state.budget).amount:null],['Проблемы',state.problems.size?[...state.problems].join(', '):null]];
   const summary=$('brief-summary');summary.replaceChildren();
   for(const [key,value] of values){const row=el('div');row.append(el('dt','',key),el('dd','',value||'Не выбрано'));summary.append(row);}
-  const includes=$('brief-includes');includes.replaceChildren();
-  if(state.format){const pkg=estimate(Number(slider.value)),external=state.format==='external';includes.append(el('h4','','Что входит в проект'));const list=el('ul');
-    const items=['Разработка концепции',external?'Разработка посадочной страницы':'Разработка и интеграция в ваш сайт',testLabel(pkg.tests),'Аналитика · '+pkg.depth.toLowerCase(),...(external?['Рекламный бюджет — 50%','Согласованный объём лидов фиксируем до запуска']:['Оценка прироста конверсии на вашем трафике'])];
-    items.forEach(item=>list.append(el('li','',item)));includes.append(list);}
   const count=values.filter(x=>x[1]).length,complete=count===4,cta=$('telegram-cta');if(complete&&!briefWasComplete)window.AFAnalytics?.record('Калькулятор','Собрал полный бриф','calc');briefWasComplete=complete;
-  $('brief-count').textContent=count+' / 4';cta.setAttribute('aria-disabled',String(!complete));
-  if(complete){
-    const pkg=estimate(state.budget);const message='Илья, привет! Хочу обсудить интерспец SCREW.\n\n'+values.map(([k,v])=>k+': '+v).join('\n')+'\n'+testLabel(pkg.tests)+'\nАналитика: '+pkg.depth+'\n\nПодскажите, какие варианты запуска подходят под эту задачу?';
-    cta.href='https://t.me/ilya_tseluiko?text='+encodeURIComponent(message);cta.tabIndex=0;$('brief-status').textContent='Бриф сохранен. Можно обсудить';
-  }else{cta.removeAttribute('href');cta.tabIndex=-1;$('brief-status').textContent='Заполните все четыре пункта.';}
+  $('brief-count').textContent=count+' / 4';
+  const selected=values.filter(x=>x[1]);
+  const message=selected.length?('Привет! Хочу обсудить запуск интерспеца.\n\n'+selected.map(([k,v])=>k+': '+v).join('\n')):'Привет! Хочу обсудить запуск интерспеца.';
+  cta.href='https://t.me/ilya_tseluiko?text='+encodeURIComponent(message);cta.removeAttribute('aria-disabled');cta.tabIndex=0;
+  $('brief-status').textContent=complete?'Бриф сохранен. Можно обсудить':'Можно сразу обсудить запуск в Telegram.';
 }
-$('telegram-cta').addEventListener('click',e=>{if(e.currentTarget.getAttribute('aria-disabled')==='true')e.preventDefault();});
 updateBrief();
 })();

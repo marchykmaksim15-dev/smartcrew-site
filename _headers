@@ -30,3 +30,6 @@
 
 /gamification
   Cache-Control: public, max-age=0, must-revalidate
+
+/adaptive-funnel
+  Cache-Control: public, max-age=0, must-revalidate
