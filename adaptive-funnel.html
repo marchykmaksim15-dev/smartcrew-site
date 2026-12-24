@@ -30,8 +30,7 @@
 <div class="land-interactive-float" id="interactive-progress">
   <div class="interactive-float-popover" id="interactive-progress-popover" role="dialog" aria-labelledby="interactive-progress-title" hidden>
     <button type="button" class="interactive-float-close" id="interactive-progress-close" aria-label="Закрыть пояснение">×</button>
-    <strong id="interactive-progress-title">Страница собрана как интерспец</strong>
-    <p>Эта страница сама устроена как интерактивная воронка: здесь спрятано 7 механик, которые можно найти и пройти.</p>
+    <p id="interactive-progress-title">На странице 7 интерактивных механик. Соберите все, почувствуйте, что такое интерспец</p>
   </div>
   <button type="button" class="interactive-float-badge" id="interactive-progress-toggle" aria-expanded="false" aria-controls="interactive-progress-popover" aria-label="Найдено интерактивов 0 из 7">
     <span class="interactive-progress-icon" data-af-icon="spark"></span>
@@ -167,8 +166,20 @@
       </div>
     </div>
   </section>
+  <section class="land-section land-estimate" id="estimate">
+    <div class="land-section-head"><h2>Делаем интерспец для вас?</h2></div>
+    <div class="land-calculator">
+      <div class="land-calc-main">
+        <div class="land-calc-step"><div class="land-step-title"><span>1</span><h3>Выберите формат</h3></div><div id="calc-formats" class="land-calc-options"><button type="button" data-format="external" aria-pressed="false"><span data-af-icon="arrow"></span> Отдельный интерспец</button><button type="button" data-format="embedded" aria-pressed="false"><span data-af-icon="window"></span> Встраивание в сайт</button></div></div>
+        <div class="land-calc-step"><div class="land-step-title"><span>2</span><h3>Ваша сфера</h3></div><div id="industries" class="land-industries"></div></div>
+        <div class="land-calc-step"><div class="land-step-title"><span>3</span><h3>Какой бюджет планируете?</h3></div><p id="budget-note" class="land-small budget-note-top">50% бюджета — на маркетинг. По вашей текущей стоимости лида согласуем количество лидов и зафиксируем KPI до запуска.</p><div class="land-budget"><div class="land-scale-art" id="scale-art" aria-hidden="true"></div><div class="land-budget-top"><output id="budget-value" for="budget">250 000 ₽</output><span id="budget-scale">Тест</span></div><input id="budget" type="range" min="0" max="4" step="1" value="0" aria-label="Планируемый бюджет"><div class="land-budget-labels"><span id="budget-min">250 тыс.</span><span id="budget-max">2 млн+</span></div><div id="budget-deliverables" class="budget-deliverables"></div></div></div>
+        <div class="land-calc-step"><div class="land-step-title"><span>4</span><h3>От каких проблем хотите избавиться?</h3></div><p class="land-small">Перетащите их в корзину или нажмите. Можно несколько.</p><div class="land-disposal"><div id="problems" class="land-problems"></div><div id="problem-bin" class="land-bin" role="group" aria-label="Корзина выбранных проблем"><div class="bin-illustration" aria-hidden="true"><div class="bin-lid"><i></i></div><div class="bin-body"><i></i><i></i><i></i></div></div><span>Выбросить проблемы</span><div id="bin-items"></div></div></div></div>
+      </div>
+      <aside class="land-brief"><div class="land-brief-inner"><div class="land-top"><span><i class="j-live-dot"></i> Ваш бриф</span><span id="brief-count">0 / 4</span></div><div class="land-brief-art" aria-hidden="true"><div data-af-icon="spark"></div><i></i><i></i><i></i></div><h3>Ваш интерспец</h3><dl id="brief-summary"></dl><a id="telegram-cta" class="land-primary land-telegram" href="https://t.me/ilya_tseluiko?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%81%D0%BF%D0%B5%D1%86%D0%B0." target="_blank" rel="noopener noreferrer">Открыть Telegram <span data-af-icon="arrow"></span></a><p class="land-small" id="brief-status" aria-live="polite">Можно сразу обсудить запуск в Telegram.</p></div></aside>
+    </div>
+  </section>
   <section class="land-section land-faq" id="faq">
-    <div class="land-section-head"><h2>Разбор сомнений</h2></div>
+    <div class="land-section-head"><h2>FAQ</h2></div>
     <div class="faq-list" id="faq-list">
       <article class="faq-item">
         <h3>Сколько времени занимает запуск?</h3>
@@ -194,18 +205,6 @@
         <h3>Кому принадлежат сайт, механика и собранные данные?</h3>
         <p>Все лиды, данные аналитики и результаты тестов принадлежат вам. Работаем официально по договору с закрывающими документами.</p>
       </article>
-    </div>
-  </section>
-  <section class="land-section land-estimate" id="estimate">
-    <div class="land-section-head"><h2>Делаем интерспец для вас?</h2></div>
-    <div class="land-calculator">
-      <div class="land-calc-main">
-        <div class="land-calc-step"><div class="land-step-title"><span>1</span><h3>Выберите формат</h3></div><div id="calc-formats" class="land-calc-options"><button type="button" data-format="external" aria-pressed="false"><span data-af-icon="arrow"></span> Отдельный интерспец</button><button type="button" data-format="embedded" aria-pressed="false"><span data-af-icon="window"></span> Встраивание в сайт</button></div></div>
-        <div class="land-calc-step"><div class="land-step-title"><span>2</span><h3>Ваша сфера</h3></div><div id="industries" class="land-industries"></div></div>
-        <div class="land-calc-step"><div class="land-step-title"><span>3</span><h3>Какой бюджет планируете?</h3></div><p id="budget-note" class="land-small budget-note-top">50% бюджета — на маркетинг. По вашей текущей стоимости лида согласуем количество лидов и зафиксируем KPI до запуска.</p><div class="land-budget"><div class="land-scale-art" id="scale-art" aria-hidden="true"></div><div class="land-budget-top"><output id="budget-value" for="budget">250 000 ₽</output><span id="budget-scale">Тест</span></div><input id="budget" type="range" min="0" max="4" step="1" value="0" aria-label="Планируемый бюджет"><div class="land-budget-labels"><span id="budget-min">250 тыс.</span><span id="budget-max">2 млн+</span></div><div id="budget-deliverables" class="budget-deliverables"></div></div></div>
-        <div class="land-calc-step"><div class="land-step-title"><span>4</span><h3>От каких проблем хотите избавиться?</h3></div><p class="land-small">Перетащите их в корзину или нажмите. Можно несколько.</p><div class="land-disposal"><div id="problems" class="land-problems"></div><div id="problem-bin" class="land-bin" role="group" aria-label="Корзина выбранных проблем"><div class="bin-illustration" aria-hidden="true"><div class="bin-lid"><i></i></div><div class="bin-body"><i></i><i></i><i></i></div></div><span>Выбросить проблемы</span><div id="bin-items"></div></div></div></div>
-      </div>
-      <aside class="land-brief"><div class="land-brief-inner"><div class="land-top"><span><i class="j-live-dot"></i> Ваш бриф</span><span id="brief-count">0 / 4</span></div><div class="land-brief-art" aria-hidden="true"><div data-af-icon="spark"></div><i></i><i></i><i></i></div><h3>Ваш интерспец</h3><dl id="brief-summary"></dl><a id="telegram-cta" class="land-primary land-telegram" href="https://t.me/ilya_tseluiko?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BE%D0%B1%D1%81%D1%83%D0%B4%D0%B8%D1%82%D1%8C%20%D0%B7%D0%B0%D0%BF%D1%83%D1%81%D0%BA%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D1%81%D0%BF%D0%B5%D1%86%D0%B0." target="_blank" rel="noopener noreferrer">Открыть Telegram <span data-af-icon="arrow"></span></a><p class="land-small" id="brief-status" aria-live="polite">Можно сразу обсудить запуск в Telegram.</p></div></aside>
     </div>
   </section>
 </main>

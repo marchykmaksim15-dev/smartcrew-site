@@ -75,7 +75,7 @@
     event(target.matches('a')?'Переход по ссылке':'Нажатие на кнопку',label,'click');
   },true);
   // Sections actually viewed, and scroll-depth milestones (not individual wheel ticks).
-  const sections={start:'Первый экран',approach:'Подход',mechanics:'Механики',analytics:'Аналитика',formats:'Форматы',cases:'Опыт',faq:'Разбор сомнений',estimate:'Калькулятор',contact:'Контакты'};
+  const sections={start:'Первый экран',approach:'Подход',mechanics:'Механики',analytics:'Аналитика',formats:'Форматы',cases:'Опыт',faq:'FAQ',estimate:'Калькулятор',contact:'Контакты'};
   if('IntersectionObserver' in window){
     const seen=new Set(),observer=new IntersectionObserver(entries=>{
       for(const entry of entries)if(entry.isIntersecting&&!seen.has(entry.target.id)){
