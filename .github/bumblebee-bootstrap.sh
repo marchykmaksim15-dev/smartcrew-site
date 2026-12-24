@@ -21,7 +21,6 @@ import os, re, stat, tempfile, shutil, json, zipfile, urllib.request
 from pathlib import Path, PurePosixPath
 BASE = Path("/opt/screw-site")
 WEB = BASE / "www"
-REPO = "https://github.com/marchykmaksim15-dev/smartcrew-site.git"
 def request(url):
     return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"SCREW-Bumblebee-deployer","Accept":"application/vnd.github+json"}), timeout=35)
 with request("https://api.github.com/repos/marchykmaksim15-dev/smartcrew-site/commits/main") as r:
@@ -121,7 +120,7 @@ NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
 ProtectHome=true
-ReadWritePaths=/opt/screw-site/git /opt/screw-site/www
+ReadWritePaths=/opt/screw-site/www
 TimeoutStartSec=120
 UNIT
 cat >/etc/systemd/system/screw-site-update.timer <<'UNIT'
