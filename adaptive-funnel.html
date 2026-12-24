@@ -18,6 +18,19 @@
   <link rel="stylesheet" href="./af-journey.css"><link rel="stylesheet" href="./af-journey-motion.css">
   <link rel="stylesheet" href="./af-journey-game.css"><link rel="stylesheet" href="./af-journey-chess.css">
   <link rel="stylesheet" href="./af-landing.css"><link rel="stylesheet" href="./af-dark.css"><link rel="stylesheet" href="./af-analytics.css">
+  <!-- Yandex.Metrika counter -->
+  <script type="text/javascript">
+    (function(m,e,t,r,i,k,a){
+        m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+        m[i].l=1*new Date();
+        for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+        k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)
+    })(window, document,'script','https://mc.yandex.ru/metrika/tag.js?id=110915257', 'ym');
+
+    ym(110915257, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
+  </script>
+  <noscript><div><img src="https://mc.yandex.ru/watch/110915257" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+  <!-- /Yandex.Metrika counter -->
   <script defer src="./af-journey-motion.js"></script><script defer src="./af-journey-chess.js"></script><script defer src="./af-analytics.js"></script><script defer src="./af-landing.js"></script>
 </head>
 <body>
@@ -32,19 +45,18 @@
     <button type="button" class="interactive-float-close" id="interactive-progress-close" aria-label="Закрыть пояснение">×</button>
     <div class="interactive-reward" id="interactive-reward" hidden>
       <div class="interactive-reward-circle">
-        <video id="interactive-reward-video" autoplay loop muted playsinline preload="metadata">
+        <video id="interactive-reward-video" autoplay loop muted playsinline preload="metadata" aria-label="Все 6 механик собраны">
           <source src="./assets/adaptive-media/achievement-7-of-7.webm" type="video/webm">
           <source src="./assets/adaptive-media/achievement-7-of-7.mp4" type="video/mp4">
         </video>
       </div>
-      <p id="interactive-reward-copy">7 из 7 — вы собрали все механики и почувствовали, как работает интерспец</p>
     </div>
-    <p id="interactive-progress-title">На странице 7 интерактивных механик. Соберите все, почувствуйте, что такое интерспец</p>
+    <p id="interactive-progress-title">На странице 6 интерактивных механик. Соберите все, почувствуйте, что такое интерспец</p>
   </div>
-  <button type="button" class="interactive-float-badge" id="interactive-progress-toggle" aria-expanded="false" aria-controls="interactive-progress-popover" aria-label="Найдено интерактивов 0 из 7">
+  <button type="button" class="interactive-float-badge" id="interactive-progress-toggle" aria-expanded="false" aria-controls="interactive-progress-popover" aria-label="Найдено интерактивов 0 из 6">
     <span class="interactive-progress-icon" id="interactive-progress-icon" data-af-icon="spark"></span>
     <span class="interactive-progress-alert" id="interactive-progress-alert" hidden>❗️</span>
-    <strong id="interactive-progress-count">0/7</strong>
+    <strong id="interactive-progress-count">0/6</strong>
   </button>
 </div>
 <main class="land-main">
