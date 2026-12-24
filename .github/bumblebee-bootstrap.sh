@@ -8,28 +8,24 @@ docker image inspect caddy:2-alpine >/dev/null
 if docker container inspect screw-site-static >/dev/null 2>&1 || test -e /opt/screw-site || test -e /etc/screw-site; then
   echo 'SCREW already exists; refusing to overwrite.' >&2; exit 1
 fi
-command -v git >/dev/null
 command -v python3 >/dev/null
 if ! id screwsite >/dev/null 2>&1; then
   useradd --system --home-dir /opt/screw-site --shell /usr/sbin/nologin screwsite
 fi
 install -d -m 755 /opt/screw-site /etc/screw-site /usr/local/libexec
-install -d -o screwsite -g screwsite -m 755 /opt/screw-site/www /opt/screw-site/www/releases /opt/screw-site/git
+install -d -o screwsite -g screwsite -m 755 /opt/screw-site/www /opt/screw-site/www/releases
 cat >/usr/local/libexec/screw-site-update.py <<'PY'
 #!/usr/bin/env python3
 """Pull and publish only static files. Never execute repository code."""
-import os, re, subprocess, tarfile, tempfile, shutil, json
+import os, re, stat, tempfile, shutil, json, zipfile, urllib.request
 from pathlib import Path, PurePosixPath
 BASE = Path("/opt/screw-site")
 WEB = BASE / "www"
-GIT = BASE / "git"
 REPO = "https://github.com/marchykmaksim15-dev/smartcrew-site.git"
-def git(*args):
-    return subprocess.check_output(["git", "--git-dir", str(GIT), *args], text=True).strip()
-if not (GIT / "HEAD").exists():
-    subprocess.run(["git", "init", "--bare", str(GIT)], check=True)
-git("-c", "credential.helper=", "fetch", "--depth=1", "--no-tags", REPO, "refs/heads/main")
-sha = git("rev-parse", "FETCH_HEAD")
+def request(url):
+    return urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent":"SCREW-Bumblebee-deployer","Accept":"application/vnd.github+json"}), timeout=35)
+with request("https://api.github.com/repos/marchykmaksim15-dev/smartcrew-site/commits/main") as r:
+    sha = json.load(r)["sha"]
 assert re.fullmatch(r"[a-f0-9]{40}", sha)
 release = WEB / "releases" / sha
 current = WEB / "current"
@@ -39,21 +35,31 @@ if current.is_symlink() and os.readlink(current) == f"releases/{sha}":
 if not release.exists():
     tmp = Path(tempfile.mkdtemp(prefix=".incoming-", dir=WEB / "releases"))
     try:
-        # Archive to an on-disk temp file; never expose raw repo or .git.
+        # Download an immutable ZIP archive by SHA; copy only allowed static entries.
         with tempfile.TemporaryFile() as f:
-            subprocess.run(["git", "--git-dir", str(GIT), "archive", sha], stdout=f, check=True)
+            with request("https://codeload.github.com/marchykmaksim15-dev/smartcrew-site/zip/"+sha) as r:
+                shutil.copyfileobj(r, f)
             f.seek(0)
-            with tarfile.open(fileobj=f, mode="r:") as t:
-                selected = []
-                for m in t:
-                    p = PurePosixPath(m.name)
-                    if not p.parts or p.is_absolute() or ".." in p.parts:
-                        raise ValueError(f"Invalid path: {m.name}")
-                    if p.parts[0] == "assets" or (len(p.parts) == 1 and re.fullmatch(r"[-a-zA-Z0-9_]+\.(html|css|js|xml|txt)", p.name)):
-                        if not (m.isfile() or m.isdir()):
-                            raise ValueError(f"Refusing non-static entry: {m.name}")
-                        selected.append(m)
-                t.extractall(tmp, members=selected, filter="data")
+            with zipfile.ZipFile(f) as z:
+                for m in z.infolist():
+                    raw = PurePosixPath(m.filename)
+                    if len(raw.parts) < 2:
+                        continue
+                    p = PurePosixPath(*raw.parts[1:])
+                    if raw.is_absolute() or ".." in raw.parts:
+                        raise ValueError(f"Invalid path: {m.filename}")
+                    if not (p.parts[0] == "assets" or (len(p.parts) == 1 and re.fullmatch(r"[-a-zA-Z0-9_]+\.(html|css|js|xml|txt)", p.name))):
+                        continue
+                    mode = m.external_attr >> 16
+                    if stat.S_ISLNK(mode):
+                        raise ValueError(f"Refusing symlink: {m.filename}")
+                    target = tmp.joinpath(*p.parts)
+                    if m.is_dir():
+                        target.mkdir(parents=True, exist_ok=True)
+                    else:
+                        target.parent.mkdir(parents=True, exist_ok=True)
+                        with z.open(m) as src, target.open("wb") as dst:
+                            shutil.copyfileobj(src, dst)
         for path in ["index.html", "adaptive-funnel.html", "af-dark.css", "af-landing.js", "404.html", "assets"]:
             if not (tmp / path).exists():
                 raise RuntimeError(f"Missing required file {path}")
@@ -123,7 +129,7 @@ cat >/etc/systemd/system/screw-site-update.timer <<'UNIT'
 Description=Check SCREW main for new releases
 [Timer]
 OnBootSec=2min
-OnUnitInactiveSec=1min
+OnUnitInactiveSec=3min
 AccuracySec=15s
 Unit=screw-site-update.service
 [Install]
